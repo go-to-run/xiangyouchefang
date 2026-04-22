@@ -1,0 +1,74 @@
+<?php
+
+namespace app\api\logic;
+
+use app\common\logic\BaseLogic;
+use app\common\model\base\Announcement;
+use app\common\model\base\Banner;
+use app\common\model\base\KingKongZone;
+use app\common\model\ServerCate;
+use think\Cache;
+
+class IndexLogic extends BaseLogic
+{
+    public static function home()
+    {
+        if (!$banner = Cache::get('home_banner')) {
+            $banner = Banner::where('is_show', 1)->order('sort', 'acs')->field('id,image,url,type')->select();
+            Cache::set('home_banner', $banner);
+        }
+
+        if (!$kingKongZone = Cache::get('home_kingKongZone')) {
+            $kingKongZone = KingKongZone::where('is_show', 1)->field('id,cover,url,name')->order('sort', 'acs')->select();
+            Cache::set('home_kingKongZone', $kingKongZone);
+        }
+
+        if (!$announcement = Cache::get('home_announcement')) {
+            $announcement = Announcement::where('is_show', 1)->field('id,title')->order('sort', 'acs')->select();
+            Cache::set('home_announcement', $announcement);
+        }
+        return [
+            'banner' => $banner,
+            'kingKongZone' => $kingKongZone,
+            'announcement' => $announcement
+        ];
+    }
+
+    public static function banner()
+    {
+        if (!$banner = Cache::get('home_banner')) {
+            $banner = Banner::where('is_show', 1)->order('sort', 'acs')->field('id,image,url,type')->select()->toArray();
+            Cache::set('home_banner', $banner);
+        }
+        return $banner;
+    }
+
+    public static function buttonServerCate()
+    {
+         $list = ServerCate::where('switch', 1)
+            ->order('weigh', 'acs')
+            ->field(['id', 'name'])
+            ->with([
+                'subCate' => function ($q) {
+                    $q->field(['id', 'name', 'pid']);
+                 }
+            ])
+            ->select();
+        return $list->hidden(['create_time_text']);
+    }
+
+    /**
+     * 协议相关数据
+     *
+     * @user: YΩ
+     * @date: 2026/4/22
+     * @return array
+     */
+    public static function agreement()
+    {
+         return [
+             'user_agreement' => config('site.user_agreement'),
+             'privacy_policy' => config('site.privacy_policy')
+         ];
+    }
+}
