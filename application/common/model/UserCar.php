@@ -2,6 +2,7 @@
 
 namespace app\common\model;
 
+use app\common\enum\UserCarEnum;
 use think\Model;
 
 
@@ -32,8 +33,15 @@ class UserCar extends Model
 
     
 
+    public function getTypeTextAttr($value, $data)
+    {
+        return UserCarEnum::getTypeText($data['type']);
+    }
 
-
+    public function getCarTypeTextAttr($value, $data)
+    {
+        return UserCarEnum::getCarTypeText($data['car_type']);
+    }
 
 
 

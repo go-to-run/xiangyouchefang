@@ -84,4 +84,9 @@ class CarServer extends Model
     {
         return $this->belongsTo('User', 'server_user_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
+
+    public function service_provider()
+    {
+        return $this->hasOne(ServiceProvider::class, 'id', 'service_provider_id');
+    }
 }

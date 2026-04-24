@@ -10,6 +10,10 @@ class UserCarEnum
     const TYPE_BUSINESS = 3;
     const TYPE_LUXURY = 4;
 
+    const CAR_TYPE_OIL_TRUCK = 0; // 0-油车，1-纯电，2-混动
+    const CAR_TYPE_TRAM = 1;
+    const CAR_TYPE_HYBRID = 2;
+
     public static function getTypeText($type = null)
     {
         $data = [
@@ -18,6 +22,16 @@ class UserCarEnum
             self::TYPE_SUV => 'SUV',
             self::TYPE_BUSINESS => '6至9座商务车',
             self::TYPE_LUXURY => '豪华型',
+        ];
+        return $data[$type] ?? $data;
+    }
+
+    public static function getCarTypeText($type = null)
+    {
+         $data = [
+            self::CAR_TYPE_OIL_TRUCK => '油车',
+            self::CAR_TYPE_TRAM => '纯电',
+            self::CAR_TYPE_HYBRID => '混动',
         ];
         return $data[$type] ?? $data;
     }

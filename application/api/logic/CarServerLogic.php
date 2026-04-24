@@ -16,4 +16,22 @@ class CarServerLogic extends BaseLogic
 
          return $data->paginate($params['limit'] ?? 10);
     }
+
+    /**
+     * 服务详情
+     *
+     * @user: YΩ
+     * @date: 2026/4/23
+     * @param $id
+     * @return CarServer|null
+     * @throws \think\exception\DbException
+     */
+    public static function getDetail($id)
+    {
+        return CarServer::with([
+            'service_provider' => function ($query) {
+                $query->field('id,image,name,business_hours,address,number_services');
+            }
+        ])->get($id);
+    }
 }
