@@ -53,7 +53,7 @@ class ServiceProvider extends Api
         $user_id = $this->auth->id;
         $provider = ServiceProviderModel::where('user_id', $user_id)->find();
         if ($provider) {
-            $this->success('获取审核状态成功', [
+            $this->success('ok', [
                 'status' => $provider->status,
                 'status_text' => $provider->status_text,
                 'reason_rejection' => $provider->reason_rejection

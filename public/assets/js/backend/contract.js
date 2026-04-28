@@ -7,7 +7,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 extend: {
                     index_url: 'contract/index' + location.search,
                     add_url: 'contract/add',
-                    edit_url: 'contract/edit',
+                    // edit_url: 'contract/edit',
                     del_url: 'contract/del',
                     multi_url: 'contract/multi',
                     import_url: 'contract/import',
@@ -30,7 +30,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'sn', title: __('Sn'), operate: 'LIKE', table: table, class: 'autocontent', formatter: Table.api.formatter.content},
                         {field: 'data', title: __('合同数据'), operate: 'LIKE', table: table, class: 'autocontent', formatter: function (value) {
                             return '<div>合同类型:'+ value.contract_type_text  +'</div></br>' +
-                                '<div>合同名称:'+ value.contract_name  +'</div></br>' +
                                 '<div>签约人:'+ value.partyB  +'</div></br>' +
                                 '<div>联系方式:'+ value.mobile  +'</div></br>' +
                                 '<div>店铺类型:'+ value.cate_name  +'</div></br>' +

@@ -41,4 +41,19 @@ class Index extends Api
     {
         $this->success('ok', IndexLogic::agreement());
     }
+
+    /**
+     * 获取代驾服务列表
+     *
+     * @user: YΩ
+     * @date: 2026/4/25
+     * @return void
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function getDesignatedDriverLists()
+    {
+        $this->success('ok', IndexLogic::getDesignatedDriverLists());
+    }
 }

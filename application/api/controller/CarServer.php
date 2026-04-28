@@ -8,6 +8,7 @@ use app\common\controller\Api;
 class CarServer extends Api
 {
     protected $noNeedLogin = ['getCarServerList'];
+    protected $noNeedRight = ['*'];
 
     /**
      * 分类下商品

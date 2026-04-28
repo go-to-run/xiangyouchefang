@@ -4,6 +4,7 @@ namespace app\api\controller;
 
 use addons\wechatservice\logic\WechatLogic;
 use app\common\controller\Api;
+use app\common\enum\OrderEnum;
 use app\common\library\Ems;
 use app\common\library\Sms;
 use fast\Random;
@@ -39,15 +40,46 @@ class User extends Api
     public function weMobileLogin()
     {
         $code = $this->request->post('code');
+        if (!$code) {
+            $this->error('code is empty');
+        }
         $mobileCode = $this->request->post('mobile_code');
-        $fid = $this->request->post('fid');
+        // $fid = $this->request->post('fid');
 
         $openId = WechatLogic::wechatLogin($code);
         if ($openId === false) {
-
+            $this->error(WechatLogic::getError());
         }
-
-
+        $user = \app\common\model\User::getByOpenId($openId);
+        if ($user) {
+            if ($user->status != 'normal') {
+                $this->error(__('Account is locked'));
+            }
+            //如果已经有账号则直接登录
+            $ret = $this->auth->direct($user->id);
+        } else {
+            $extend = [
+                'open_id' => $openId
+            ];
+            $mobile = WechatLogic::getMobile($mobileCode);
+            if ($mobile === false) {
+                $this->error('绑定手机号失败');
+            }
+            $extend['mobile'] = $mobile;
+//            if ($fid) {
+//                $count = \app\common\model\User::where('id', $fid)->count();
+//                if ($count) {
+//                    $extend['f_id'] = $fid;
+//                }
+//            }
+            $ret = $this->auth->register($mobile, Random::alnum(), '', $mobile, $extend);
+        }
+        if ($ret) {
+            $data = ['userinfo' => $this->auth->getUserinfo()];
+            $this->success(__('Logged in successful'), $data);
+        } else {
+            $this->error($this->auth->getError());
+        }
     }
 
     /**

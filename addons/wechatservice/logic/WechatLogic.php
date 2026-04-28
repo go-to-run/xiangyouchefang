@@ -42,7 +42,7 @@ class WechatLogic extends BaseLogic
         $result = $app->auth->session($code);
         if (isset($result['errcode']) && $result['errcode'] != 0) {
             self::setError($result['errmsg']);
-            throw new WechatException('获取openid失败', 500);
+            return false;
         }
         return $result['openid'];
     }

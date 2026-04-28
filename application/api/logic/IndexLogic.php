@@ -6,6 +6,7 @@ use app\common\logic\BaseLogic;
 use app\common\model\base\Announcement;
 use app\common\model\base\Banner;
 use app\common\model\base\KingKongZone;
+use app\common\model\DesignatedDriver;
 use app\common\model\ServerCate;
 use think\Cache;
 
@@ -27,10 +28,15 @@ class IndexLogic extends BaseLogic
             $announcement = Announcement::where('is_show', 1)->field('id,title')->order('sort', 'acs')->select();
             Cache::set('home_announcement', $announcement);
         }
+        if (!$designatedDriver = Cache::get(DesignatedDriver::$cacheKey)) {
+            $designatedDriver = DesignatedDriver::where('switch', 1)->field('id,name,image')->order('weigh', 'acs')->select();
+            Cache::set(DesignatedDriver::$cacheKey, $designatedDriver);
+        }
         return [
             'banner' => $banner,
             'kingKongZone' => $kingKongZone,
-            'announcement' => $announcement
+            'announcement' => $announcement,
+            'designatedDriver' => $designatedDriver,
         ];
     }
 
@@ -70,5 +76,27 @@ class IndexLogic extends BaseLogic
              'user_agreement' => config('site.user_agreement'),
              'privacy_policy' => config('site.privacy_policy')
          ];
+    }
+
+    /**
+     * 代驾服务列表
+     *
+     * @user: YΩ
+     * @date: 2026/4/25
+     * @return bool|mixed|\PDOStatement|string|\think\Collection
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public static function getDesignatedDriverLists()
+    {
+        if (!$designatedDriver = Cache::get(DesignatedDriver::$cacheKey)) {
+            $designatedDriver = DesignatedDriver::where('switch', 1)->field('id,name,image')->order('weigh', 'acs')->select();
+            Cache::set(DesignatedDriver::$cacheKey, $designatedDriver);
+        }
+        foreach ($designatedDriver as $item) {
+            $item['image'] = cdnurl($item['image'], true);
+        }
+        return $designatedDriver;
     }
 }

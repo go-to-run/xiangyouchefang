@@ -19,6 +19,8 @@ class Banner extends Model
     protected $updateTime = 'updatetime';
     protected $deleteTime = false;
 
+    protected $resultSetType = 'collection';
+
     // 追加属性
     protected $append = [
 

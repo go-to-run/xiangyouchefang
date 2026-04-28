@@ -49,16 +49,14 @@ class CarOwnerCertification extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
             $list = $this->model
-                    
-                    ->where($where)
-                    ->order($sort, $order)
-                    ->paginate($limit);
+                ->where($where)
+                ->order($sort, $order)
+                ->paginate($limit);
 
             foreach ($list as $row) {
-                $row->visible(['id','name','gender','mobile','id_card_number','validity_period_time','id_card_positive','id_card_back_side','vehicle_license','status','reason_rejection','create_time']);
-                
+                $row->visible(['id', 'name', 'gender', 'mobile', 'id_card_number', 'validity_period_time', 'id_card_positive', 'id_card_back_side', 'vehicle_license', 'status', 'status_text', 'reason_rejection', 'create_time']);
+
             }
 
             $result = array("total" => $list->total(), "rows" => $list->items());
@@ -68,4 +66,33 @@ class CarOwnerCertification extends Backend
         return $this->view->fetch();
     }
 
+    /**
+     * 审核
+     *
+     * @user: YΩ
+     * @date: 2026/4/25
+     * @param $ids
+     * @return string
+     * @throws \think\Exception
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function audit($ids)
+    {
+        $detail = $this->model->find($ids);
+        if ($this->request->isPost()) {
+            $params = $this->request->param();
+            if ($params['status'] == 1) {
+                $detail->status = 1;
+            } else {
+                $detail->status = 2;
+                $detail->reason_rejection = $params['reject_reason'];
+            }
+            $detail->save();
+            $this->success('操作成功');
+        }
+        $this->view->assign("detail", $detail);
+        return $this->view->fetch();
+    }
 }

@@ -32,7 +32,7 @@ class ServiceProvider extends Model
 
     public function getStatusTextAttr($value, $data)
     {
-        return $this->ststusText[$data['status']] ?? '-';
+        return isset($data['status']) ? $this->ststusText[$data['status']] ?? '-' : '-';
     }
 
 

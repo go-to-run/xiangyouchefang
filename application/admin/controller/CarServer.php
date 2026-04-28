@@ -102,7 +102,8 @@ class CarServer extends Backend
         }
 
         $params['server_admin_id'] = $adminData['id'];
-        $params['server_user_id'] = $adminData['user_id'];
+        $params['service_provider_user_id'] = $adminData['user_id'];
+        $params['service_provider_id'] = $adminData['service_provider_id'];
 
         $result = false;
         Db::startTrans();

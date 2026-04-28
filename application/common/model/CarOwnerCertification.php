@@ -16,21 +16,31 @@ class CarOwnerCertification extends Model
     protected $name = 'car_owner_certification';
     
     // 自动写入时间戳字段
-    protected $autoWriteTimestamp = false;
+    protected $autoWriteTimestamp = 'int';
 
     // 定义时间戳字段名
-    protected $createTime = false;
-    protected $updateTime = false;
+    protected $createTime = 'create_time';
+    protected $updateTime = 'update_time';
     protected $deleteTime = false;
 
     // 追加属性
     protected $append = [
         'validity_period_time_text',
         'create_time_text',
-        'update_time_text'
+        'update_time_text',
+        'status_text',
     ];
-    
 
+    protected $status = [
+        0 => '待审核',
+        1 => '审核通过',
+        2 => '审核不通过',
+    ];
+
+    public function getStatusTextAttr($value, $data)
+    {
+        return isset($data['status']) ? $this->status[$data['status']] ?? '' : '';
+    }
     
 
 

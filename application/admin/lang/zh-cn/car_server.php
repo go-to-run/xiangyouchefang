@@ -16,5 +16,8 @@ return [
     'Update_time'     => '修改时间',
     'Cate.name'       => '分类名',
     'Admin.nickname'  => '昵称',
-    'User.nickname'   => '昵称'
+    'User.nickname'   => '昵称',
+    'image'           => '封面',
+    'images'          => '轮播图',
+
 ];

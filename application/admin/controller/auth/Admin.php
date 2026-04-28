@@ -4,6 +4,7 @@ namespace app\admin\controller\auth;
 
 use app\admin\model\AuthGroup;
 use app\admin\model\AuthGroupAccess;
+use app\admin\model\ServiceProvider;
 use app\common\controller\Backend;
 use fast\Random;
 use fast\Tree;
@@ -123,11 +124,29 @@ class Admin extends Backend
             $this->token();
             $params = $this->request->post("row/a");
             if ($params) {
+                $group = $this->request->post("group/a");
+                if (in_array(6, $group)) {
+                    // 获取服务商信息
+                    $serviceProvider = ServiceProvider::where('user_id', $params['user_id'])->find();
+                    if (empty($serviceProvider)) {
+                        $this->error('当前用户不是服务商');
+                    }
+                    $params['service_provider_id'] = $serviceProvider['id'];
+                }
+
+                if (!empty($params['user_id'])) {
+                    $userCount = $this->model->where('user_id', $params['user_id'])->count();
+                    if ($userCount > 0) {
+                        $this->error('当前用户已绑定账号');
+                    }
+                }
+
                 Db::startTrans();
                 try {
                     if (!Validate::is($params['password'], '\S{6,30}')) {
                         exception(__("Please input correct password"));
                     }
+
                     $params['salt'] = Random::alnum();
                     $params['password'] = $this->auth->getEncryptPassword($params['password'], $params['salt']);
                     $params['avatar'] = '/assets/img/avatar.png'; //设置新管理员默认头像。
@@ -135,7 +154,7 @@ class Admin extends Backend
                     if ($result === false) {
                         exception($this->model->getError());
                     }
-                    $group = $this->request->post("group/a");
+
 
                     //过滤不允许的组别,避免越权
                     $group = array_intersect($this->childrenGroupIds, $group);

@@ -1,0 +1,107 @@
+
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+    <input type="hidden" name="status" id="statusField" value="1">
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>审核详情</h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- 信息 -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h5>商家信息</h5>
+                                <table class="table table-bordered">
+                                    <tr>
+                                        <th>姓名</th>
+                                        <td>{$detail.name}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>性别</th>
+                                        <td>{$detail.gender == 1 ? '男' : '女'}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>联系电话</th>
+                                        <td>{$detail.mobile}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>身份证号码</th>
+                                        <td>{$detail.id_card_number}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>有效期</th>
+                                        <td>{$detail.validity_period_time}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>身份证正面</th>
+                                        <td><img src="{$detail.id_card_positive}" class="card-img-top" style="height: 80px; object-fit: cover;"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>身份证反面</th>
+                                        <td><img src="{$detail.id_card_back_side}" class="card-img-top" style="height: 80px; object-fit: cover;"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>车辆行驶证</th>
+                                        <td><img src="{$detail.vehicle_license}" class="card-img-top" style="height: 80px; object-fit: cover;"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>申请时间</th>
+                                        <td>{$detail.create_time_text}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 审核操作按钮 -->
+                        <div class="mt-4">
+                            <h5>审核操作</h5>
+                            <div class="d-flex justify-content-start">
+                                <button type="submit" class="btn btn-success mr-2" id="approveBtn" data-status="1">
+                                    通过审核
+                                </button>
+                                <button type="button" class="btn btn-danger" id="rejectBtn" data-toggle="modal"
+                                        data-target="#rejectModal" onclick="setStatus(2)" data-status="2">
+                                    拒绝申请
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 拒绝理由模态框 -->
+    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="padding: 0 20px">
+                <div class="modal-header" style="display: flex">
+                    <h5 class="modal-title" style="width: 100%">拒绝申请</h5>
+                    <button type="button" class="close" data-dismiss="modal" onclick="setStatus(1)">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="rejectReason">拒绝理由 <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="rejectReason" name="reject_reason" rows="4"
+                                  placeholder="请输入拒绝理由，此信息将通知申请人..." maxlength="100"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="setStatus(1)" data-dismiss="modal">取消</button>
+                    <button type="submit" class="btn btn-danger" id="confirmRejectBtn">确认拒绝</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    function setStatus(value) {
+        $("#statusField").val(value);
+    }
+</script>

@@ -56,7 +56,10 @@ class UserCar extends Api
      */
     public function save()
     {
-        $data = $this->request->post();
+        $data = $this->request->only([
+            'image', 'name', 'car_num', 'type', 'seating_capacity', 'car_type', 'vl_validity_period', 'insurance_validity_period',
+            'vl_image', 'insurance_policy_images', 'relationship', 'relationship_supporting_documents'
+        ]);
         $validate = $this->validate($data, [
             'image' => 'require',
             'name' => 'require',
@@ -68,6 +71,8 @@ class UserCar extends Api
             'insurance_validity_period' => 'require|date',
             'vl_image' => 'require|date',
             'insurance_policy_images' => 'require|date',
+            'relationship' => 'require|in:0,1',
+            'relationship_supporting_documents' => 'requireIf:relationship,1'
         ], [
             'image.require' => '请上传车辆图片',
             'name.require' => '请输入车辆品牌名称',
@@ -83,6 +88,9 @@ class UserCar extends Api
             'insurance_validity_period.date' => '保险单有效期格式错误',
             'vl_image.require' => '请上传行驶证照片',
             'insurance_policy_images.require' => '请上传保险单照片',
+            'relationship.require' => '请选择关系',
+            'relationship.in' => '关系错误',
+            'relationship_supporting_documents.requireIf' => '请上传关系证明',
         ]);
         if (!$validate) {
             $this->error($validate);

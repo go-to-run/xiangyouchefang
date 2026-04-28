@@ -21,9 +21,11 @@ class CarServerLogic extends BaseLogic
      * 服务详情
      *
      * @user: YΩ
-     * @date: 2026/4/23
+     * @date: 2026/4/24
      * @param $id
-     * @return CarServer|null
+     * @return array|bool|\PDOStatement|string|\think\Model|null
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
     public static function getDetail($id)
@@ -32,6 +34,6 @@ class CarServerLogic extends BaseLogic
             'service_provider' => function ($query) {
                 $query->field('id,image,name,business_hours,address,number_services');
             }
-        ])->get($id);
+        ])->find($id);
     }
 }
