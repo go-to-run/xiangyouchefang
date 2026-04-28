@@ -6,6 +6,9 @@ use app\api\validate\ServiceProvider as ServiceProviderValidate;
 use app\common\controller\Api;
 use app\common\logic\SnLogic;
 use app\common\model\Contract;
+use app\common\model\RentCarOrder;
+use app\common\model\ServerCate;
+use app\common\model\ServerOrder;
 use app\common\model\ServiceProvider as ServiceProviderModel;
 use think\Db;
 
@@ -184,6 +187,253 @@ class ServiceProvider extends Api
         }
         $this->success('合同签约成功');
     }
+
+    // ─────────────────────────────────────────────
+    // 以下为商家端新增接口
+    // ─────────────────────────────────────────────
+
+    /**
+     * 获取当前登录用户的服务商记录（已签约）
+     */
+    protected function getProvider()
+    {
+        $provider = ServiceProviderModel::where('user_id', $this->auth->id)->find();
+        if (empty($provider)) {
+            $this->error('您还未提交入驻申请');
+        }
+        switch ($provider['status']) {
+            case 0:
+                $this->error('入驻申请正在审核中，请耐心等待');
+                break;
+            case 1:
+                $this->error('审核已通过，请完成合同签约后再使用');
+                break;
+            case 3:
+                $this->error('入驻申请已被拒绝：' . ($provider['reason_rejection'] ?: '请联系客服'));
+                break;
+        }
+        if ($provider['status'] != 2) {
+            $this->error('商家账户异常，请联系客服');
+        }
+        return $provider;
+    }
+
+    /**
+     * 商家首页聚合数据
+     * GET /api/ServiceProvider/home
+     */
+    public function home()
+    {
+        $provider   = $this->getProvider();
+        $providerId = $provider['id'];
+
+        $todayStart = mktime(0, 0, 0, date('m'), date('d'), date('Y'));
+        $todayEnd   = $todayStart + 86400;
+
+        // 今日收入（服务 + 租赁）
+        $serverIncome = ServerOrder::where('service_provider_id', $providerId)
+            ->where('pay_status', 1)
+            ->where('pay_time', '>=', $todayStart)
+            ->where('pay_time', '<', $todayEnd)
+            ->sum('payamount');
+
+        $rentIncome = RentCarOrder::where('service_provider_id', $providerId)
+            ->where('pay_status', 1)
+            ->where('pay_time', '>=', $todayStart)
+            ->where('pay_time', '<', $todayEnd)
+            ->sum('payamount');
+
+        // 今日订单量
+        $serverCount = ServerOrder::where('service_provider_id', $providerId)
+            ->where('create_time', '>=', $todayStart)->where('create_time', '<', $todayEnd)->count();
+        $rentCount   = RentCarOrder::where('service_provider_id', $providerId)
+            ->where('create_time', '>=', $todayStart)->where('create_time', '<', $todayEnd)->count();
+
+        // 待处理数（orderstate=0）
+        $pendingServer = ServerOrder::where('service_provider_id', $providerId)->where('orderstate', 0)->count();
+        $pendingRent   = RentCarOrder::where('service_provider_id', $providerId)->where('orderstate', 0)->count();
+
+        // 实时待接单：服务订单
+        $serverOrders = collection(ServerOrder::where('service_provider_id', $providerId)
+            ->where('orderstate', 0)
+            ->with(['server' => function ($q) { $q->field('id,name,image,price'); }])
+            ->field('id,sn,server_id,application_time,amount,orderstate,create_time')
+            ->order('id', 'desc')->limit(10)->select())->toArray();
+        array_walk($serverOrders, function (&$item) { $item['order_type'] = 'service'; });
+
+        // 实时待接单：租赁订单
+        $rentOrders = collection(RentCarOrder::where('service_provider_id', $providerId)
+            ->where('orderstate', 0)
+            ->with(['car' => function ($q) { $q->field('id,name,car_num,image,type'); }])
+            ->field('id,sn,car_id,take_time,amount,orderstate,create_time')
+            ->order('id', 'desc')->limit(10)->select())->toArray();
+        array_walk($rentOrders, function (&$item) { $item['order_type'] = 'rent'; });
+
+        $this->success('ok', [
+            'provider'      => [
+                'id'                  => $provider['id'],
+                'name'                => $provider['name'],
+                'image'               => $provider['image'],
+                'business_hours'      => $provider['business_hours'],
+                'address'             => $provider['address'],
+                'accept_order_switch' => $provider['accept_order_switch'] ?? 1,
+            ],
+            'stats'         => [
+                'today_income'  => round($serverIncome + $rentIncome, 2),
+                'order_count'   => $serverCount + $rentCount,
+                'pending_count' => $pendingServer + $pendingRent,
+            ],
+            'server_orders' => $serverOrders,
+            'rent_orders'   => $rentOrders,
+        ]);
+    }
+
+    /**
+     * 切换接单开关（首页右上角）
+     * POST /api/ServiceProvider/toggleAcceptOrder  switch=0|1
+     */
+    public function toggleAcceptOrder()
+    {
+        $provider = $this->getProvider();
+        $switch   = $this->request->post('switch', 1) ? 1 : 0;
+
+        $provider->accept_order_switch = $switch;
+        $provider->update_time         = time();
+        $provider->save();
+
+        $this->success($switch ? '已开启接单' : '已关闭接单');
+    }
+
+    /**
+     * 我的（商家端个人中心数据）
+     * GET /api/ServiceProvider/myInfo
+     */
+    public function myInfo()
+    {
+        $provider   = $this->getProvider();
+        $providerId = $provider['id'];
+
+        $todayStart = mktime(0, 0, 0, date('m'), date('d'), date('Y'));
+        $weekStart  = $todayStart - (date('N') - 1) * 86400;
+        $monthStart = mktime(0, 0, 0, date('m'), 1, date('Y'));
+        $now        = time();
+
+        $income = function ($start, $end) use ($providerId) {
+            $s = ServerOrder::where('service_provider_id', $providerId)
+                ->where('pay_status', 1)->where('pay_time', '>=', $start)->where('pay_time', '<', $end)->sum('payamount');
+            $r = RentCarOrder::where('service_provider_id', $providerId)
+                ->where('pay_status', 1)->where('pay_time', '>=', $start)->where('pay_time', '<', $end)->sum('payamount');
+            return round($s + $r, 2);
+        };
+
+        $cate     = ServerCate::find($provider['cate_id']);
+        $user     = $this->auth->getUser();
+
+        $this->success('ok', [
+            'nickname'      => $user->nickname,
+            'avatar'        => $user->avatar,
+            'provider_id'   => str_pad($provider['id'], 8, '0', STR_PAD_LEFT),
+            'provider_name' => $provider['name'],
+            'cate_name'     => $cate ? $cate['name'] : '',
+            'today_income'  => $income($todayStart, $todayStart + 86400),
+            'week_income'   => $income($weekStart, $todayStart + 86400),
+            'month_income'  => $income($monthStart, $now),
+        ]);
+    }
+
+    /**
+     * 认证信息详情
+     * GET /api/ServiceProvider/myDetail
+     */
+    public function myDetail()
+    {
+        $provider = ServiceProviderModel::where('user_id', $this->auth->id)->find();
+        if (empty($provider)) {
+            $this->error('您还未入驻');
+        }
+        $this->success('ok', $provider);
+    }
+
+    /**
+     * 获取接单设置
+     * GET /api/ServiceProvider/getOrderSetting
+     */
+    public function getOrderSetting()
+    {
+        $provider = $this->getProvider();
+        $this->success('ok', [
+            'accept_order_switch' => $provider['accept_order_switch'] ?? 1,
+            'accept_order_start'  => $provider['accept_order_start'] ?? '00:00',
+            'accept_order_end'    => $provider['accept_order_end'] ?? '23:59',
+        ]);
+    }
+
+    /**
+     * 保存接单设置
+     * POST /api/ServiceProvider/saveOrderSetting  switch=0|1 start_time= end_time=
+     */
+    public function saveOrderSetting()
+    {
+        $provider = $this->getProvider();
+        $param    = $this->request->only(['switch', 'start_time', 'end_time']);
+
+        $validate = $this->validate($param, [
+            'switch' => 'require|in:0,1',
+        ], [
+            'switch.require' => '接单开关不能为空',
+            'switch.in'      => '接单开关值错误',
+        ]);
+        if ($validate !== true) {
+            $this->error($validate);
+        }
+
+        $data = [
+            'accept_order_switch' => $param['switch'],
+            'update_time'         => time(),
+        ];
+        if (isset($param['start_time']) && $param['start_time'] !== '') {
+            $data['accept_order_start'] = $param['start_time'];
+        }
+        if (isset($param['end_time']) && $param['end_time'] !== '') {
+            $data['accept_order_end'] = $param['end_time'];
+        }
+
+        $provider->save($data);
+        $this->success('设置已保存');
+    }
+
+    /**
+     * 修改商家资料（审核拒绝后重新提交）
+     * PUT /api/ServiceProvider/editInfo
+     */
+    public function editInfo()
+    {
+        $userId   = $this->auth->id;
+        $provider = ServiceProviderModel::where('user_id', $userId)->find();
+        if (empty($provider)) {
+            $this->error('您还未入驻');
+        }
+        // 仅待审核(0)或已拒绝(3)状态可修改
+        if (!in_array($provider['status'], [0, 3])) {
+            $this->error('当前状态不允许修改资料');
+        }
+
+        $data = $this->request->only([
+            'image', 'name', 'cate_id', 'address', 'mobile', 'business_hours', 'desc',
+            'unified_credit_code', 'legal_representative', 'document_type', 'id_number',
+            'business_license_image', 'industry_license',
+        ]);
+        $data['status']           = 0;
+        $data['reason_rejection'] = '';
+        $data['update_time']      = time();
+
+        $provider->save($data);
+        $this->success('资料已提交，请等待审核');
+    }
+
+    // ─────────────────────────────────────────────
+    // 以下为原有接口（保持不变）
+    // ─────────────────────────────────────────────
 
     /**
      * 获取服务提供商详情

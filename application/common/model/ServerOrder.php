@@ -3,107 +3,84 @@
 namespace app\common\model;
 
 use think\Model;
-
+use traits\model\SoftDelete;
 
 class ServerOrder extends Model
 {
+    use SoftDelete;
 
-    
-
-    
-
-    // 表名
     protected $name = 'server_order';
-    
-    // 自动写入时间戳字段
     protected $autoWriteTimestamp = false;
-
-    // 定义时间戳字段名
     protected $createTime = false;
     protected $updateTime = false;
     protected $deleteTime = false;
 
-    // 追加属性
     protected $append = [
-        'application_time_text',
         'orderstate_text',
+        'application_time_text',
         'create_time_text',
-        'update_time_text',
-        'delete_time_text'
+        'accept_time_text',
+        'service_time_text',
+        'complete_time_text',
     ];
-    
 
-    
-    public function getOrderstateList()
-    {
-        return ['0' => __('Orderstate 0'), '1' => __('Orderstate 1'), '2' => __('Orderstate 2'), '3' => __('Orderstate 3'), '4' => __('Orderstate 4')];
-    }
-
-
-    public function getApplicationTimeTextAttr($value, $data)
-    {
-        $value = $value ?: ($data['application_time'] ?? '');
-        return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
-    }
-
+    public static $orderstateTexts = [
+        0 => '待接单',
+        1 => '已取消',
+        2 => '已失效',
+        3 => '已接单',
+        4 => '服务中',
+        5 => '已完成',
+        6 => '退款',
+    ];
 
     public function getOrderstateTextAttr($value, $data)
     {
-        $value = $value ?: ($data['orderstate'] ?? '');
-        $list = $this->getOrderstateList();
-        return $list[$value] ?? '';
+        return self::$orderstateTexts[$data['orderstate']] ?? '-';
     }
 
+    public function getApplicationTimeTextAttr($value, $data)
+    {
+        $v = $data['application_time'] ?? 0;
+        return $v ? date('Y-m-d H:i:s', $v) : '';
+    }
 
     public function getCreateTimeTextAttr($value, $data)
     {
-        $value = $value ?: ($data['create_time'] ?? '');
-        return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
+        $v = $data['create_time'] ?? 0;
+        return $v ? date('Y-m-d H:i:s', $v) : '';
     }
 
-
-    public function getUpdateTimeTextAttr($value, $data)
+    public function getAcceptTimeTextAttr($value, $data)
     {
-        $value = $value ?: ($data['update_time'] ?? '');
-        return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
+        $v = $data['accept_time'] ?? 0;
+        return $v ? date('Y-m-d H:i:s', $v) : '';
     }
 
-
-    public function getDeleteTimeTextAttr($value, $data)
+    public function getServiceTimeTextAttr($value, $data)
     {
-        $value = $value ?: ($data['delete_time'] ?? '');
-        return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
+        $v = $data['service_time'] ?? 0;
+        return $v ? date('Y-m-d H:i:s', $v) : '';
     }
 
-    protected function setApplicationTimeAttr($value)
+    public function getCompleteTimeTextAttr($value, $data)
     {
-        return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
+        $v = $data['complete_time'] ?? 0;
+        return $v ? date('Y-m-d H:i:s', $v) : '';
     }
 
-    protected function setCreateTimeAttr($value)
+    public function server()
     {
-        return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
+        return $this->hasOne(CarServer::class, 'id', 'server_id');
     }
-
-    protected function setUpdateTimeAttr($value)
-    {
-        return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
-    }
-
-    protected function setDeleteTimeAttr($value)
-    {
-        return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
-    }
-
 
     public function user()
     {
         return $this->belongsTo('User', 'user_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-
-    public function server()
+    public function serviceProvider()
     {
-        return $this->belongsTo('app\common\model\car\Server', 'server_id', 'id', [], 'LEFT')->setEagerlyType(0);
+        return $this->hasOne(ServiceProvider::class, 'id', 'service_provider_id');
     }
 }
