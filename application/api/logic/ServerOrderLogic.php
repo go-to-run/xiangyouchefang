@@ -47,8 +47,9 @@ class ServerOrderLogic extends BaseLogic
     public static function buy($params)
     {
         $server = CarServer::find($params['server_id']);
+
         if (empty($server)) {
-            self::setError('服务数据异常');
+            self::setError('服务不存在');
             return false;
         } elseif ($server->switch == 0) {
             self::setError('服务已下架');
@@ -74,8 +75,9 @@ class ServerOrderLogic extends BaseLogic
         try {
             $data = ServerOrder::create($orderData);
             return [
-                'id' => $data->id,
-                'type' => OrderEnum::TYPE_SERVER
+                'id'   => (int) $data->id,
+                'sn'   => $data->sn,
+                'type' => OrderEnum::TYPE_SERVER,
             ];
         } catch (\Exception $e) {
             self::setError($e->getMessage());

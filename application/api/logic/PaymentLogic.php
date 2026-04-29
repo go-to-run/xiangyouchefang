@@ -107,7 +107,6 @@ class PaymentLogic extends BaseLogic
             $order->pay_status = 1;
             $order->pay_time = time();
             $order->payamount = $payAmount;
-            $order->orderstate = 3; // 待服务
             $order->transaction_id = $transaction_id;
             $order->save();
             return true;

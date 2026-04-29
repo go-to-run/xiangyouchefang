@@ -92,4 +92,9 @@ class RentCar extends Model
     {
         return $this->belongsTo('User', 'user_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
+
+    public function serviceProvider()
+    {
+        return $this->belongsTo('ServiceProvider', 'service_provider_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
 }

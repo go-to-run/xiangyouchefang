@@ -44,6 +44,11 @@ class CarServer extends Model
 
 
 
+    public function getImageAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
     public function getCreateTimeTextAttr($value, $data)
     {
         $value = $value ?: ($data['create_time'] ?? '');

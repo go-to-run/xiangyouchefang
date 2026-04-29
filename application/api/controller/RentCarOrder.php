@@ -2,6 +2,7 @@
 
 namespace app\api\controller;
 
+use app\api\logic\RentCarOrderLogic;
 use app\common\controller\Api;
 use app\common\model\RentCarOrder as RentCarOrderModel;
 use app\common\model\ServiceProvider as ServiceProviderModel;
@@ -20,6 +21,43 @@ class RentCarOrder extends Api
             $this->error('商家账户异常，请联系客服');
         }
         return $provider;
+    }
+
+    /**
+     * 用户下租赁订单
+     * POST rent_car_id= take_time= take_address= return_time= return_address= contact= mobile= remark=
+     */
+    public function buy()
+    {
+        $params = $this->request->only(['rent_car_id', 'take_time', 'take_address', 'return_time', 'return_address', 'contact', 'mobile', 'remark']);
+        $validate = $this->validate($params, [
+            'rent_car_id'    => 'require|integer',
+            'take_time'      => 'require',
+            'take_address'   => 'require|max:255',
+            'return_time'    => 'require',
+            'return_address' => 'require|max:255',
+            'contact'        => 'require|max:50',
+            'mobile'         => 'require|regex:/^1[3-9]\d{9}$/',
+        ], [
+            'rent_car_id.require'    => '请选择租车',
+            'take_time.require'      => '请填写取车时间',
+            'take_address.require'   => '请填写取车地点',
+            'return_time.require'    => '请填写还车时间',
+            'return_address.require' => '请填写还车地点',
+            'contact.require'        => '请填写联系人',
+            'mobile.require'         => '请填写手机号',
+            'mobile.regex'           => '手机号格式错误',
+        ]);
+        if ($validate !== true) {
+            $this->error($validate);
+        }
+
+        $params['user_id'] = $this->auth->id;
+        $result = RentCarOrderLogic::buy($params);
+        if ($result === false) {
+            $this->error(RentCarOrderLogic::getError());
+        }
+        $this->success('下单成功', $result);
     }
 
     /**

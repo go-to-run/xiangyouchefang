@@ -12,17 +12,74 @@
     }
   ],
   "tags": [
-    { "name": "登录注册", "description": "账号登录、退出、重置密码" },
-    { "name": "短信验证码","description": "发送 / 校验手机短信验证码" },
-    { "name": "商家入驻", "description": "提交入驻申请、查询审核状态、合同签约" },
-    { "name": "首页",     "description": "商家首页聚合数据与接单开关" },
-    { "name": "我的",     "description": "个人中心、收入统计" },
-    { "name": "认证",     "description": "商家认证信息查看与资料修改" },
-    { "name": "接单设置", "description": "服务时间段与接单开关设置" },
-    { "name": "服务订单", "description": "车服务订单管理（接单 / 立即服务 / 确认完成）" },
-    { "name": "租赁订单", "description": "租赁订单管理（接单 / 确认取车 / 确认还车）" },
-    { "name": "汽车托管", "description": "车辆托管管理（验车、托管列表、车辆管理）" },
-    { "name": "合同",     "description": "合同查看" }
+    {
+      "name": "登录注册",
+      "description": "账号登录、退出、重置密码"
+    },
+    {
+      "name": "短信验证码",
+      "description": "发送 / 校验手机短信验证码"
+    },
+    {
+      "name": "商家入驻",
+      "description": "提交入驻申请、查询审核状态、合同签约"
+    },
+    {
+      "name": "首页",
+      "description": "商家首页聚合数据与接单开关"
+    },
+    {
+      "name": "我的",
+      "description": "个人中心、收入统计"
+    },
+    {
+      "name": "认证",
+      "description": "商家认证信息查看与资料修改"
+    },
+    {
+      "name": "接单设置",
+      "description": "服务时间段与接单开关设置"
+    },
+    {
+      "name": "服务订单",
+      "description": "【商家端】车服务订单管理（接单 / 立即服务 / 确认完成）"
+    },
+    {
+      "name": "租赁订单",
+      "description": "【商家端】租赁订单管理（接单 / 确认取车 / 确认还车）"
+    },
+    {
+      "name": "汽车托管",
+      "description": "【商家端】车辆托管管理（验车、托管列表、车辆管理）"
+    },
+    {
+      "name": "合同",
+      "description": "合同查看"
+    },
+    {
+      "name": "服务浏览",
+      "description": "【用户端】浏览服务分类下的车服务列表与详情"
+    },
+    {
+      "name": "用户下单",
+      "description": "【用户端】预约车服务、提交租车订单"
+    },
+    {
+      "name": "租车浏览",
+      "description": "【用户端】浏览上架租车列表"
+    },
+    {
+      "name": "用户端托管",
+      "description": "【用户端】提交 / 查看自己的汽车托管申请"
+    },
+    {
+      "name": "支付",
+      "description": "【用户端】统一支付接口（微信 / 支付宝）"
+    },
+    {
+      "name": "测试工具",
+      "description": "【仅测试】模拟支付等调试接口，生产环境需关闭"
+    }
   ],
   "components": {
     "securitySchemes": {
@@ -37,48 +94,122 @@
       "BaseResponse": {
         "type": "object",
         "properties": {
-          "code": { "type": "integer", "description": "1=成功, 0=失败", "example": 1 },
-          "msg":  { "type": "string",  "example": "ok" },
-          "time": { "type": "integer", "description": "服务器时间戳", "example": 1714210000 },
-          "data": { "description": "响应数据，结构见各接口说明", "nullable": true }
+          "code": {
+            "type": "integer",
+            "description": "1=成功, 0=失败",
+            "example": 1
+          },
+          "msg": {
+            "type": "string",
+            "example": "ok"
+          },
+          "time": {
+            "type": "integer",
+            "description": "服务器时间戳",
+            "example": 1714210000
+          },
+          "data": {
+            "description": "响应数据，结构见各接口说明",
+            "nullable": true
+          }
         }
       },
       "PaginationWrapper": {
         "type": "object",
         "description": "分页列表包装",
         "properties": {
-          "total":        { "type": "integer", "description": "总条数" },
-          "per_page":     { "type": "integer", "description": "每页条数" },
-          "current_page": { "type": "integer", "description": "当前页码" },
-          "last_page":    { "type": "integer", "description": "最后页码" },
-          "data":         { "type": "array", "items": {} }
+          "total": {
+            "type": "integer",
+            "description": "总条数"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "每页条数"
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "当前页码"
+          },
+          "last_page": {
+            "type": "integer",
+            "description": "最后页码"
+          },
+          "data": {
+            "type": "array",
+            "items": {}
+          }
         }
       },
       "UserCarBrief": {
         "type": "object",
         "description": "车辆基本信息",
         "properties": {
-          "id":               { "type": "integer" },
-          "name":             { "type": "string",  "description": "品牌名称", "example": "特斯拉Model3 2023款" },
-          "car_num":          { "type": "string",  "description": "车牌号",   "example": "陕A·DH2827" },
-          "image":            { "type": "string",  "description": "车辆封面图 URL" },
-          "type":             { "type": "integer", "description": "车辆类型（0-经济型…）" },
-          "type_text":        { "type": "string" },
-          "seating_capacity": { "type": "integer", "description": "座位数", "example": 5 },
-          "car_type":         { "type": "integer", "description": "0-油车, 1-纯电, 2-混动" },
-          "car_type_text":    { "type": "string",  "example": "纯电" }
+          "id": {
+            "type": "integer",
+            "description": "车辆 ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "品牌名称",
+            "example": "特斯拉Model3 2023款"
+          },
+          "car_num": {
+            "type": "string",
+            "description": "车牌号",
+            "example": "陕A·DH2827"
+          },
+          "image": {
+            "type": "string",
+            "description": "车辆封面图 URL"
+          },
+          "type": {
+            "type": "integer",
+            "description": "车辆类型: 0-经济型, 1-舒适型, 2-豪华型, 3-SUV, 4-商务型"
+          },
+          "type_text": {
+            "type": "string",
+            "description": "车辆类型文字，如：经济型、SUV"
+          },
+          "seating_capacity": {
+            "type": "integer",
+            "description": "座位数",
+            "example": 5
+          },
+          "car_type": {
+            "type": "integer",
+            "description": "0-油车, 1-纯电, 2-混动"
+          },
+          "car_type_text": {
+            "type": "string",
+            "example": "纯电",
+            "description": "燃料类型文字，如：油车、纯电、混动"
+          }
         }
       },
       "UserCarDetail": {
         "allOf": [
-          { "$ref": "#/components/schemas/UserCarBrief" },
+          {
+            "$ref": "#/components/schemas/UserCarBrief"
+          },
           {
             "type": "object",
             "properties": {
-              "vl_validity_period":        { "type": "integer", "description": "行驶证有效期（时间戳）" },
-              "insurance_validity_period": { "type": "integer", "description": "保险有效期（时间戳）" },
-              "vl_image":                 { "type": "string",  "description": "行驶证图片 URL" },
-              "insurance_policy_images":  { "type": "string",  "description": "保险单图片 URL" }
+              "vl_validity_period": {
+                "type": "integer",
+                "description": "行驶证有效期（时间戳）"
+              },
+              "insurance_validity_period": {
+                "type": "integer",
+                "description": "保险有效期（时间戳）"
+              },
+              "vl_image": {
+                "type": "string",
+                "description": "行驶证图片 URL"
+              },
+              "insurance_policy_images": {
+                "type": "string",
+                "description": "保险单图片 URL"
+              }
             }
           }
         ]
@@ -87,103 +218,337 @@
         "type": "object",
         "description": "服务项目信息",
         "properties": {
-          "id":    { "type": "integer" },
-          "name":  { "type": "string",  "example": "年审代办" },
-          "image": { "type": "string" },
-          "desc":  { "type": "string",  "example": "包含尾气检测、安全检测，全程一对一" },
-          "price": { "type": "number",  "format": "float", "example": 199.00 }
+          "id": {
+            "type": "integer",
+            "description": "服务 ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "服务名称",
+            "example": "年审代办"
+          },
+          "image": {
+            "type": "string",
+            "description": "服务封面图 URL"
+          },
+          "desc": {
+            "type": "string",
+            "description": "服务简介",
+            "example": "包含尾气检测、安全检测，全程一对一"
+          },
+          "price": {
+            "type": "number",
+            "format": "float",
+            "description": "服务价格（元）",
+            "example": 199
+          }
         }
       },
       "ServerOrderItem": {
         "type": "object",
         "description": "服务订单",
         "properties": {
-          "id":                    { "type": "integer" },
-          "sn":                    { "type": "string",  "description": "订单编号", "example": "56264500055261" },
-          "server_id":             { "type": "integer" },
-          "car_name":              { "type": "string",  "description": "车品牌名" },
-          "car_num":               { "type": "string",  "description": "车牌号" },
-          "application_time":      { "type": "integer", "description": "预约时间戳" },
-          "application_time_text": { "type": "string",  "description": "预约时间（格式化）", "example": "2026-03-24 10:30:00" },
-          "contact":               { "type": "string",  "description": "联系人", "example": "张先生" },
-          "mobile":                { "type": "string",  "description": "联系电话", "example": "180****6565" },
-          "remark":                { "type": "string",  "description": "备注" },
-          "amount":                { "type": "number",  "description": "订单总金额", "example": 400.00 },
-          "payamount":             { "type": "number",  "description": "实际付款金额", "example": 400.00 },
-          "pay_status":            { "type": "integer", "description": "0-待付款, 1-已付款" },
-          "orderstate":            { "type": "integer", "description": "0=待接单, 1=已取消, 2=已失效, 3=已接单, 4=服务中, 5=已完成, 6=退款" },
-          "orderstate_text":       { "type": "string",  "example": "已接单" },
-          "accept_time_text":      { "type": "string",  "description": "接单时间", "example": "2026-03-24 10:24:32" },
-          "service_time_text":     { "type": "string",  "description": "服务开始时间" },
-          "complete_time_text":    { "type": "string",  "description": "完成时间" },
-          "create_time_text":      { "type": "string",  "description": "下单时间" },
-          "server":                { "$ref": "#/components/schemas/ServerItem" }
+          "id": {
+            "type": "integer",
+            "description": "订单 ID"
+          },
+          "sn": {
+            "type": "string",
+            "description": "订单编号",
+            "example": "56264500055261"
+          },
+          "server_id": {
+            "type": "integer",
+            "description": "关联服务 ID"
+          },
+          "car_name": {
+            "type": "string",
+            "description": "车品牌名"
+          },
+          "car_num": {
+            "type": "string",
+            "description": "车牌号"
+          },
+          "application_time": {
+            "type": "integer",
+            "description": "预约时间戳"
+          },
+          "application_time_text": {
+            "type": "string",
+            "description": "预约时间（格式化）",
+            "example": "2026-03-24 10:30:00"
+          },
+          "contact": {
+            "type": "string",
+            "description": "联系人",
+            "example": "张先生"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "联系电话",
+            "example": "180****6565"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注"
+          },
+          "amount": {
+            "type": "number",
+            "description": "订单总金额",
+            "example": 400
+          },
+          "payamount": {
+            "type": "number",
+            "description": "实际付款金额",
+            "example": 400
+          },
+          "pay_status": {
+            "type": "integer",
+            "description": "0-待付款, 1-已付款"
+          },
+          "orderstate": {
+            "type": "integer",
+            "description": "0=待接单, 1=已取消, 2=已失效, 3=已接单, 4=服务中, 5=已完成, 6=退款"
+          },
+          "orderstate_text": {
+            "type": "string",
+            "example": "已接单",
+            "description": "订单状态文字，如：待接单、已接单、服务中、已完成"
+          },
+          "accept_time_text": {
+            "type": "string",
+            "description": "接单时间",
+            "example": "2026-03-24 10:24:32"
+          },
+          "service_time_text": {
+            "type": "string",
+            "description": "服务开始时间"
+          },
+          "complete_time_text": {
+            "type": "string",
+            "description": "完成时间"
+          },
+          "create_time_text": {
+            "type": "string",
+            "description": "下单时间"
+          },
+          "server": {
+            "$ref": "#/components/schemas/ServerItem"
+          }
         }
       },
       "RentCarOrderItem": {
         "type": "object",
         "description": "租赁订单",
         "properties": {
-          "id":                       { "type": "integer" },
-          "sn":                       { "type": "string",  "description": "订单编号" },
-          "type":                     { "type": "integer", "description": "计价方式: 0-按月, 1-季度, 2-天, 3-小时" },
-          "type_text":                { "type": "string",  "example": "按天" },
-          "rent":                     { "type": "number",  "description": "租金", "example": 199.00 },
-          "deposit":                  { "type": "number",  "description": "押金" },
-          "take_time_text":           { "type": "string",  "description": "取车时间", "example": "2026-03-15 18:00:00" },
-          "take_address":             { "type": "string",  "description": "取车地点" },
-          "return_time_text":         { "type": "string",  "description": "约定还车时间" },
-          "return_address":           { "type": "string",  "description": "还车地点" },
-          "contact":                  { "type": "string" },
-          "mobile":                   { "type": "string" },
-          "remark":                   { "type": "string" },
-          "amount":                   { "type": "number",  "description": "订单总金额" },
-          "payamount":                { "type": "number",  "description": "实际付款金额" },
-          "pay_status":               { "type": "integer", "description": "0-待付款, 1-已付款" },
-          "orderstate":               { "type": "integer", "description": "0=待接单, 3=已接单, 4=租赁中, 5=已完成" },
-          "orderstate_text":          { "type": "string" },
-          "accept_time_text":         { "type": "string",  "description": "接单时间" },
-          "pickup_time_text":         { "type": "string",  "description": "取车确认时间" },
-          "return_confirm_time_text": { "type": "string",  "description": "还车确认时间" },
-          "create_time_text":         { "type": "string" },
-          "car":                      { "$ref": "#/components/schemas/UserCarBrief" }
+          "id": {
+            "type": "integer",
+            "description": "订单 ID"
+          },
+          "sn": {
+            "type": "string",
+            "description": "订单编号"
+          },
+          "type": {
+            "type": "integer",
+            "description": "计价方式: 0-按月, 1-季度, 2-天, 3-小时"
+          },
+          "type_text": {
+            "type": "string",
+            "example": "按天",
+            "description": "计价方式文字，如：按天、按月、按季度、按小时"
+          },
+          "rent": {
+            "type": "number",
+            "description": "租金",
+            "example": 199
+          },
+          "deposit": {
+            "type": "number",
+            "description": "押金"
+          },
+          "take_time_text": {
+            "type": "string",
+            "description": "取车时间",
+            "example": "2026-03-15 18:00:00"
+          },
+          "take_address": {
+            "type": "string",
+            "description": "取车地点"
+          },
+          "return_time_text": {
+            "type": "string",
+            "description": "约定还车时间"
+          },
+          "return_address": {
+            "type": "string",
+            "description": "还车地点"
+          },
+          "contact": {
+            "type": "string",
+            "description": "联系人姓名"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "联系电话"
+          },
+          "remark": {
+            "type": "string",
+            "description": "备注信息"
+          },
+          "amount": {
+            "type": "number",
+            "description": "订单总金额"
+          },
+          "payamount": {
+            "type": "number",
+            "description": "实际付款金额"
+          },
+          "pay_status": {
+            "type": "integer",
+            "description": "0-待付款, 1-已付款"
+          },
+          "orderstate": {
+            "type": "integer",
+            "description": "0=待接单, 1=已取消, 2=已失效, 3=已接单, 4=租赁中, 5=已完成, 6=退款"
+          },
+          "orderstate_text": {
+            "type": "string",
+            "description": "订单状态文字，如：待接单、已接单、租赁中、已完成"
+          },
+          "accept_time_text": {
+            "type": "string",
+            "description": "接单时间"
+          },
+          "pickup_time_text": {
+            "type": "string",
+            "description": "取车确认时间"
+          },
+          "return_confirm_time_text": {
+            "type": "string",
+            "description": "还车确认时间"
+          },
+          "create_time_text": {
+            "type": "string",
+            "description": "下单时间（格式化）"
+          },
+          "car": {
+            "$ref": "#/components/schemas/UserCarBrief"
+          }
         }
       },
       "CarHostingItem": {
         "type": "object",
         "description": "托管记录",
         "properties": {
-          "id":                     { "type": "integer" },
-          "car_id":                 { "type": "integer" },
-          "user_id":                { "type": "integer", "description": "车主用户 id" },
-          "name":                   { "type": "string",  "description": "联系人" },
-          "mobile":                 { "type": "string",  "description": "联系方式" },
-          "custody_time":           { "type": "integer", "description": "托管开始时间戳" },
-          "custody_period":         { "type": "string",  "description": "托管期限", "example": "2年" },
-          "address":                { "type": "string",  "description": "车辆地址" },
-          "status":                 { "type": "integer", "description": "0=待托管, 1=已托管, 2=已过期" },
-          "audit":                  { "type": "integer", "description": "0=待审核/验收中, 1=已通过" },
-          "hosting_state_text":     { "type": "string",  "description": "待托管 / 验收中 / 已托管" },
-          "inspect_time_text":      { "type": "string",  "description": "验车开始时间" },
-          "inspection_items":       { "type": "array",   "description": "验车项目结果", "items": {
-            "type": "object",
-            "properties": {
-              "name":   { "type": "string",  "description": "项目名称", "example": "外观漆面" },
-              "passed": { "type": "boolean", "description": "是否通过", "example": true }
+          "id": {
+            "type": "integer",
+            "description": "托管记录 ID"
+          },
+          "car_id": {
+            "type": "integer",
+            "description": "关联车辆 ID"
+          },
+          "user_id": {
+            "type": "integer",
+            "description": "车主用户 id"
+          },
+          "name": {
+            "type": "string",
+            "description": "联系人"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "联系方式"
+          },
+          "custody_time": {
+            "type": "integer",
+            "description": "托管开始时间戳"
+          },
+          "custody_period": {
+            "type": "string",
+            "description": "托管期限",
+            "example": "2年"
+          },
+          "address": {
+            "type": "string",
+            "description": "车辆地址"
+          },
+          "status": {
+            "type": "integer",
+            "description": "0=待托管, 1=已托管, 2=已过期"
+          },
+          "audit": {
+            "type": "integer",
+            "description": "0=待审核/验收中, 1=已通过"
+          },
+          "hosting_state_text": {
+            "type": "string",
+            "description": "托管状态文字：待托管（未验收）/ 验收中（验车进行中）/ 已托管（验收通过）"
+          },
+          "inspect_time_text": {
+            "type": "string",
+            "description": "验车开始时间"
+          },
+          "inspection_items": {
+            "type": "array",
+            "description": "验车项目结果",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "项目名称",
+                  "example": "外观漆面"
+                },
+                "passed": {
+                  "type": "boolean",
+                  "description": "是否通过",
+                  "example": true
+                }
+              }
             }
-          }},
-          "maintain_remind_type":   { "type": "integer", "description": "0-里程提醒, 1-时间提醒" },
-          "maintain_remind_value":  { "type": "string" },
-          "last_maintain_time_text":{ "type": "string",  "description": "上次保养日期", "example": "2024-12-15" },
-          "next_maintain_time_text":{ "type": "string",  "description": "下次保养日期", "example": "2025-08-15" },
-          "create_time_text":       { "type": "string" },
-          "car":  { "$ref": "#/components/schemas/UserCarBrief" },
+          },
+          "maintain_remind_type": {
+            "type": "integer",
+            "description": "0-里程提醒, 1-时间提醒"
+          },
+          "maintain_remind_value": {
+            "type": "string",
+            "description": "保养提醒阈值：里程提醒时为公里数，时间提醒时为月数"
+          },
+          "last_maintain_time_text": {
+            "type": "string",
+            "description": "上次保养日期",
+            "example": "2024-12-15"
+          },
+          "next_maintain_time_text": {
+            "type": "string",
+            "description": "下次保养日期",
+            "example": "2025-08-15"
+          },
+          "create_time_text": {
+            "type": "string",
+            "description": "提交托管时间（格式化）"
+          },
+          "car": {
+            "$ref": "#/components/schemas/UserCarBrief"
+          },
           "user": {
             "type": "object",
             "properties": {
-              "id":       { "type": "integer" },
-              "nickname": { "type": "string" },
-              "mobile":   { "type": "string" }
+              "id": {
+                "type": "integer",
+                "description": "用户 ID"
+              },
+              "nickname": {
+                "type": "string",
+                "description": "用户昵称"
+              },
+              "mobile": {
+                "type": "string",
+                "description": "用户手机号"
+              }
             }
           }
         }
@@ -192,32 +557,70 @@
         "type": "object",
         "description": "登录成功后返回的用户信息",
         "properties": {
-          "id":       { "type": "integer", "description": "用户 ID" },
-          "username": { "type": "string",  "description": "用户名" },
-          "nickname": { "type": "string",  "description": "昵称" },
-          "mobile":   { "type": "string",  "description": "手机号（脱敏）", "example": "138****8888" },
-          "avatar":   { "type": "string",  "description": "头像 URL" },
-          "token":    { "type": "string",  "description": "登录 token，后续请求放入请求头 token 字段" },
-          "expiretime":{ "type": "integer","description": "token 过期时间戳" }
+          "id": {
+            "type": "integer",
+            "description": "用户 ID"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "nickname": {
+            "type": "string",
+            "description": "昵称"
+          },
+          "mobile": {
+            "type": "string",
+            "description": "手机号（脱敏）",
+            "example": "138****8888"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "头像 URL"
+          },
+          "token": {
+            "type": "string",
+            "description": "登录 token，后续请求放入请求头 token 字段"
+          },
+          "expiretime": {
+            "type": "integer",
+            "description": "token 过期时间戳"
+          }
         }
       },
       "InspectionItemInput": {
         "type": "object",
         "description": "验车项目（上传时使用）",
-        "required": ["name", "passed"],
+        "required": [
+          "name",
+          "passed"
+        ],
         "properties": {
-          "name":   { "type": "string",  "description": "项目名称", "example": "外观漆面" },
-          "passed": { "type": "boolean", "description": "是否通过", "example": true }
+          "name": {
+            "type": "string",
+            "description": "项目名称",
+            "example": "外观漆面"
+          },
+          "passed": {
+            "type": "boolean",
+            "description": "是否通过",
+            "example": true
+          }
         }
       }
     }
   },
-  "security": [{ "tokenAuth": [] }],
+  "security": [
+    {
+      "tokenAuth": []
+    }
+  ],
   "paths": {
-
     "/api/Sms/send": {
       "post": {
-        "tags": ["短信验证码"],
+        "tags": [
+          "短信验证码"
+        ],
         "summary": "发送短信验证码",
         "description": "向指定手机号发送验证码。同一手机号 60 秒内只能发送一次；同一 IP 1 小时内最多发送 5 次。\n\n**event 取值说明：**\n| event | 说明 |\n|---|---|\n| `mobilelogin` | 手机号登录 |\n| `register` | 注册（该手机号不能已注册）|\n| `resetpwd` | 重置密码（该手机号必须已注册）|\n| `changemobile` | 换绑手机（新手机号不能已被占用）|",
         "operationId": "sms.send",
@@ -228,1300 +631,26 @@
             "application/x-www-form-urlencoded": {
               "schema": {
                 "type": "object",
-                "required": ["mobile", "event"],
+                "required": [
+                  "mobile",
+                  "event"
+                ],
                 "properties": {
-                  "mobile": { "type": "string", "description": "手机号（11位）", "example": "13800138000" },
-                  "event":  { "type": "string", "description": "业务场景", "enum": ["mobilelogin", "register", "resetpwd", "changemobile"], "example": "mobilelogin" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "发送成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/Sms/check": {
-      "post": {
-        "tags": ["短信验证码"],
-        "summary": "校验短信验证码",
-        "description": "校验验证码是否正确（仅用于前端实时验证，登录 / 注册等主流程会在对应接口内再次校验）。",
-        "operationId": "sms.check",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["mobile", "event", "captcha"],
-                "properties": {
-                  "mobile":  { "type": "string", "description": "手机号", "example": "13800138000" },
-                  "event":   { "type": "string", "description": "业务场景，与发送时一致", "example": "mobilelogin" },
-                  "captcha": { "type": "string", "description": "6位验证码", "example": "123456" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/User/mobilelogin": {
-      "post": {
-        "tags": ["登录注册"],
-        "summary": "手机验证码登录（推荐）",
-        "description": "使用手机号 + 短信验证码登录。若该手机号尚未注册，系统将自动创建账号并登录。登录成功后返回 `userinfo.token`，后续所有需鉴权的接口请在请求头携带 `token` 字段。",
-        "operationId": "user.mobilelogin",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["mobile", "captcha"],
-                "properties": {
-                  "mobile":  { "type": "string", "description": "手机号", "example": "13800138000" },
-                  "captcha": { "type": "string", "description": "短信验证码（event=mobilelogin）", "example": "123456" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "userinfo": { "$ref": "#/components/schemas/UserInfo" }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                },
-                "example": {
-                  "code": 1, "msg": "登录成功", "time": 1714210000,
-                  "data": { "userinfo": { "id": 1, "nickname": "张珊珊", "mobile": "138****8000", "avatar": "", "token": "xxx", "expiretime": 1716802000 } }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/User/login": {
-      "post": {
-        "tags": ["登录注册"],
-        "summary": "账号密码登录",
-        "description": "使用用户名或手机号 + 密码登录。",
-        "operationId": "user.login",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["account", "password"],
-                "properties": {
-                  "account":  { "type": "string", "description": "用户名或手机号", "example": "13800138000" },
-                  "password": { "type": "string", "description": "密码", "example": "123456" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "userinfo": { "$ref": "#/components/schemas/UserInfo" }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/User/logout": {
-      "post": {
-        "tags": ["登录注册"],
-        "summary": "退出登录",
-        "description": "使当前 token 失效，退出登录。",
-        "operationId": "user.logout",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "退出成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/User/resetpwd": {
-      "post": {
-        "tags": ["登录注册"],
-        "summary": "重置密码",
-        "description": "通过手机验证码重置账号密码（event=resetpwd）。",
-        "operationId": "user.resetpwd",
-        "security": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["mobile", "newpassword", "captcha"],
-                "properties": {
-                  "mobile":      { "type": "string", "description": "已注册手机号", "example": "13800138000" },
-                  "newpassword": { "type": "string", "description": "新密码（6-30位）", "example": "new_pass_123" },
-                  "captcha":     { "type": "string", "description": "短信验证码（event=resetpwd）", "example": "654321" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "重置密码成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/apply": {
-      "post": {
-        "tags": ["商家入驻"],
-        "summary": "提交入驻申请",
-        "description": "用户首次提交商家入驻申请，每个账号只能提交一次。提交后状态为「待审核(0)」，由平台管理员审核。",
-        "operationId": "serviceProvider.apply",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["name", "cate_id", "address", "mobile", "unified_credit_code", "legal_representative", "document_type", "id_number", "business_license_image"],
-                "properties": {
-                  "image":                  { "type": "string",  "description": "店铺头像 URL" },
-                  "name":                   { "type": "string",  "description": "店铺名称", "example": "年审代办服务中心" },
-                  "cate_id":                { "type": "integer", "description": "服务类别 ID（由后台配置）", "example": 1 },
-                  "address":                { "type": "string",  "description": "店铺地址", "example": "西安市未央区万达广场12号" },
-                  "mobile":                 { "type": "string",  "description": "联系电话", "example": "13800138000" },
-                  "business_hours":         { "type": "string",  "description": "营业时间", "example": "8:00-20:00" },
-                  "desc":                   { "type": "string",  "description": "店铺简介" },
-                  "unified_credit_code":    { "type": "string",  "description": "统一社会信用代码", "example": "91610100XXXXXXXXXX" },
-                  "legal_representative":   { "type": "string",  "description": "法人代表姓名", "example": "张三" },
-                  "document_type":          { "type": "string",  "description": "证件类型（身份证等）", "example": "身份证" },
-                  "id_number":              { "type": "string",  "description": "证件号码" },
-                  "business_license_image": { "type": "string",  "description": "营业执照图片 URL" },
-                  "industry_license":       { "type": "string",  "description": "行业许可证图片 URL（选填）" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "入驻申请提交成功，请等待审核", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/status": {
-      "get": {
-        "tags": ["商家入驻"],
-        "summary": "查询入驻审核状态",
-        "description": "查询当前用户的入驻申请审核状态。\n\n**status 取值：**\n| 值 | 说明 |\n|---|---|\n| 0 | 待审核 |\n| 1 | 通过（待签约）|\n| 2 | 已签约（入驻成功）|\n| 3 | 已拒绝 |",
-        "operationId": "serviceProvider.status",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "status":           { "type": "integer", "description": "审核状态", "example": 1 },
-                            "status_text":      { "type": "string",  "description": "状态文字", "example": "通过待签约" },
-                            "reason_rejection": { "type": "string",  "description": "拒绝原因（status=3 时有值）" }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/getContractData": {
-      "get": {
-        "tags": ["商家入驻"],
-        "summary": "获取合同签约数据",
-        "description": "审核通过（status=1）后，获取待签约合同的预填数据（合同编号、甲乙方信息、有效期等），用于在签约页面展示。",
-        "operationId": "serviceProvider.getContractData",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "type":               { "type": "integer", "description": "合同类型，固定为 1", "example": 1 },
-                            "contract_type_text": { "type": "string",  "example": "商家平台入驻合同" },
-                            "contract_no":        { "type": "string",  "description": "合同编号（签约时原样传回）", "example": "QY20260424A3B2C1" },
-                            "party":              { "type": "string",  "description": "甲方（平台名称）", "example": "享悠车坊租车公司" },
-                            "partyB":             { "type": "string",  "description": "乙方（商家店铺名称）" },
-                            "mobile":             { "type": "string",  "description": "商家联系电话" },
-                            "cate_id":            { "type": "integer", "description": "服务类别 ID" },
-                            "cate_name":          { "type": "string",  "description": "服务类别名称" },
-                            "address":            { "type": "string",  "description": "店铺地址" },
-                            "deadline_start":     { "type": "string",  "description": "合同起始日期", "example": "2026-04-24" },
-                            "deadline_end":       { "type": "string",  "description": "合同截止日期", "example": "2028-04-24" },
-                            "deadline":           { "type": "string",  "description": "合同期限（年）", "example": "2" }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/contractAgency": {
-      "post": {
-        "tags": ["商家入驻"],
-        "summary": "合同签约",
-        "description": "用户确认合同内容并提交签名，完成签约。签约成功后商家状态变为「已签约(2)」，可正常使用商家端功能。\n\n**注意：** 签约数据须与 `getContractData` 返回的数据保持一致，`signature_image` 为用户手写签名的 base64 或上传后的图片 URL。",
-        "operationId": "serviceProvider.contractAgency",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["type","contract_type_text","contract_no","partyB","mobile","cate_id","cate_name","address","deadline_start","deadline_end","deadline","signature_image"],
-                "properties": {
-                  "type":               { "type": "integer", "description": "合同类型，固定传 1", "example": 1 },
-                  "contract_type_text": { "type": "string",  "description": "合同类型文字", "example": "商家平台入驻合同" },
-                  "contract_no":        { "type": "string",  "description": "合同编号（从 getContractData 获取）", "example": "QY20260424A3B2C1" },
-                  "partyB":             { "type": "string",  "description": "乙方（商家店铺名称）" },
-                  "mobile":             { "type": "string",  "description": "商家联系电话" },
-                  "cate_id":            { "type": "integer", "description": "服务类别 ID" },
-                  "cate_name":          { "type": "string",  "description": "服务类别名称" },
-                  "address":            { "type": "string",  "description": "店铺地址" },
-                  "deadline_start":     { "type": "string",  "description": "合同起始日期", "example": "2026-04-24" },
-                  "deadline_end":       { "type": "string",  "description": "合同截止日期", "example": "2028-04-24" },
-                  "deadline":           { "type": "string",  "description": "合同期限（年）", "example": "2" },
-                  "signature_image":    { "type": "string",  "description": "签名图片 URL（用户手写签名上传后的地址）" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "合同签约成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/home": {
-      "get": {
-        "tags": ["首页"],
-        "summary": "商家首页聚合数据",
-        "description": "返回商家基本信息、今日统计（收入/订单量/待处理）、实时待接单的服务订单和租赁订单列表。",
-        "operationId": "serviceProvider.home",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "provider": {
-                              "type": "object",
-                              "description": "商家基本信息",
-                              "properties": {
-                                "id":                   { "type": "integer" },
-                                "name":                 { "type": "string",  "example": "年审代办服务中心" },
-                                "image":                { "type": "string",  "description": "店铺头像 URL" },
-                                "business_hours":       { "type": "string",  "example": "8:00-20:00" },
-                                "address":              { "type": "string",  "example": "西安市未央区万达广场12号" },
-                                "accept_order_switch":  { "type": "integer", "description": "接单开关 0=关 1=开", "example": 1 }
-                              }
-                            },
-                            "stats": {
-                              "type": "object",
-                              "description": "今日统计",
-                              "properties": {
-                                "today_income":  { "type": "number",  "description": "今日总收入（元）", "example": 168.00 },
-                                "order_count":   { "type": "integer", "description": "今日订单量",       "example": 8 },
-                                "pending_count": { "type": "integer", "description": "待处理订单数",     "example": 3 }
-                              }
-                            },
-                            "server_orders": {
-                              "type": "array",
-                              "description": "实时待接单服务订单（最多10条）",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "id":                    { "type": "integer" },
-                                  "sn":                    { "type": "string" },
-                                  "order_type":            { "type": "string", "example": "service" },
-                                  "application_time_text": { "type": "string", "example": "2026-03-24 10:30" },
-                                  "amount":                { "type": "number" },
-                                  "orderstate":            { "type": "integer", "example": 0 },
-                                  "server": { "$ref": "#/components/schemas/ServerItem" }
-                                }
-                              }
-                            },
-                            "rent_orders": {
-                              "type": "array",
-                              "description": "实时待接单租赁订单（最多10条）",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "id":           { "type": "integer" },
-                                  "sn":           { "type": "string" },
-                                  "order_type":   { "type": "string", "example": "rent" },
-                                  "take_time":    { "type": "integer" },
-                                  "amount":       { "type": "number" },
-                                  "orderstate":   { "type": "integer", "example": 0 },
-                                  "car": { "$ref": "#/components/schemas/UserCarBrief" }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/toggleAcceptOrder": {
-      "post": {
-        "tags": ["首页"],
-        "summary": "切换接单开关",
-        "description": "控制首页右上角开始接单按钮状态，关闭后不再接收新订单推送。",
-        "operationId": "serviceProvider.toggleAcceptOrder",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["switch"],
-                "properties": {
-                  "switch": { "type": "integer", "enum": [0, 1], "description": "0=关闭接单, 1=开启接单", "example": 1 }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "已开启接单", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/myInfo": {
-      "get": {
-        "tags": ["我的"],
-        "summary": "我的商家信息（个人中心）",
-        "description": "返回商家头像、昵称、角色标签、今日/本周/本月收入统计。",
-        "operationId": "serviceProvider.myInfo",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "nickname":      { "type": "string",  "description": "用户昵称",                 "example": "张珊珊" },
-                            "avatar":        { "type": "string",  "description": "头像 URL" },
-                            "provider_id":   { "type": "string",  "description": "商家 ID（8位补零）",       "example": "00020321" },
-                            "provider_name": { "type": "string",  "description": "店铺名称",                 "example": "年审代办服务中心" },
-                            "cate_name":     { "type": "string",  "description": "服务类别（角色标签）",     "example": "代办服务" },
-                            "today_income":  { "type": "number",  "description": "今日收入（元）",           "example": 168.00 },
-                            "week_income":   { "type": "number",  "description": "本周收入（元）",           "example": 288.00 },
-                            "month_income":  { "type": "number",  "description": "本月收入（元）",           "example": 2400.60 }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/myDetail": {
-      "get": {
-        "tags": ["认证"],
-        "summary": "认证信息详情",
-        "description": "返回当前商家完整的店铺认证信息（店铺信息、营业执照、行业许可证等）。",
-        "operationId": "serviceProvider.myDetail",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "id":                      { "type": "integer" },
-                            "name":                    { "type": "string",  "description": "店铺名称" },
-                            "image":                   { "type": "string",  "description": "店铺头像 URL" },
-                            "cate_id":                 { "type": "integer" },
-                            "address":                 { "type": "string" },
-                            "mobile":                  { "type": "string" },
-                            "business_hours":          { "type": "string" },
-                            "desc":                    { "type": "string",  "description": "店铺简介" },
-                            "unified_credit_code":     { "type": "string",  "description": "统一社会信用代码" },
-                            "legal_representative":    { "type": "string",  "description": "法人代表" },
-                            "document_type":           { "type": "string",  "description": "证件类型" },
-                            "id_number":               { "type": "string",  "description": "证件号码" },
-                            "business_license_image":  { "type": "string",  "description": "营业执照图片 URL" },
-                            "industry_license":        { "type": "string",  "description": "行业许可证图片 URL" },
-                            "status":                  { "type": "integer", "description": "0=待审核, 1=通过待签约, 2=已签约, 3=已拒绝" },
-                            "status_text":             { "type": "string" },
-                            "reason_rejection":        { "type": "string",  "description": "拒绝原因" },
-                            "number_services":         { "type": "integer", "description": "服务数量" }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/editInfo": {
-      "put": {
-        "tags": ["认证"],
-        "summary": "修改商家资料",
-        "description": "仅在审核状态为「待审核(0)」或「已拒绝(3)」时可修改，提交后状态重置为待审核。",
-        "operationId": "serviceProvider.editInfo",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "image":                  { "type": "string",  "description": "店铺头像 URL" },
-                  "name":                   { "type": "string",  "description": "店铺名称" },
-                  "cate_id":                { "type": "integer", "description": "店铺类型 ID" },
-                  "address":                { "type": "string",  "description": "店铺地址" },
-                  "mobile":                 { "type": "string",  "description": "联系电话" },
-                  "business_hours":         { "type": "string",  "description": "营业时间" },
-                  "desc":                   { "type": "string",  "description": "店铺简介" },
-                  "unified_credit_code":    { "type": "string",  "description": "统一社会信用代码" },
-                  "legal_representative":   { "type": "string",  "description": "法人代表" },
-                  "document_type":          { "type": "string",  "description": "证件类型" },
-                  "id_number":              { "type": "string",  "description": "证件号码" },
-                  "business_license_image": { "type": "string",  "description": "营业执照图片 URL" },
-                  "industry_license":       { "type": "string",  "description": "行业许可证图片 URL" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "资料已提交，请等待审核", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/getOrderSetting": {
-      "get": {
-        "tags": ["接单设置"],
-        "summary": "获取接单设置",
-        "description": "获取当前商家的接单时间段设置。",
-        "operationId": "serviceProvider.getOrderSetting",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "accept_order_switch": { "type": "integer", "description": "0=关, 1=开", "example": 1 },
-                            "accept_order_start":  { "type": "string",  "description": "接单开始时间", "example": "10:00" },
-                            "accept_order_end":    { "type": "string",  "description": "接单结束时间", "example": "17:00" }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServiceProvider/saveOrderSetting": {
-      "post": {
-        "tags": ["接单设置"],
-        "summary": "保存接单设置",
-        "description": "保存接单时间段与开关状态。switch=0 时 start_time/end_time 可不传。",
-        "operationId": "serviceProvider.saveOrderSetting",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["switch"],
-                "properties": {
-                  "switch":     { "type": "integer", "enum": [0, 1], "description": "0=关闭, 1=开启",  "example": 1 },
-                  "start_time": { "type": "string",  "description": "接单开始时间，格式 HH:mm",        "example": "10:00" },
-                  "end_time":   { "type": "string",  "description": "接单结束时间，格式 HH:mm",        "example": "17:00" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "设置已保存", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServerOrder/list": {
-      "get": {
-        "tags": ["服务订单"],
-        "summary": "服务订单列表",
-        "description": "获取当前商家的服务订单列表，支持按状态过滤，分页返回。",
-        "operationId": "serverOrder.list",
-        "parameters": [
-          {
-            "name": "status",
-            "in": "query",
-            "description": "订单状态过滤：all=全部, accepted=已接单, serving=服务中, completed=已完成",
-            "schema": { "type": "string", "enum": ["all", "accepted", "serving", "completed"], "default": "all" }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "description": "每页条数",
-            "schema": { "type": "integer", "default": 10 }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "description": "页码",
-            "schema": { "type": "integer", "default": 1 }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "allOf": [
-                            { "$ref": "#/components/schemas/PaginationWrapper" },
-                            {
-                              "type": "object",
-                              "properties": {
-                                "data": { "type": "array", "items": { "$ref": "#/components/schemas/ServerOrderItem" } }
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServerOrder/detail": {
-      "get": {
-        "tags": ["服务订单"],
-        "summary": "服务订单详情",
-        "description": "获取单条服务订单的完整详情，包含服务信息、预约信息、订单信息。",
-        "operationId": "serverOrder.detail",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "服务订单 ID",
-            "schema": { "type": "integer" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": { "data": { "$ref": "#/components/schemas/ServerOrderItem" } }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServerOrder/accept": {
-      "post": {
-        "tags": ["服务订单"],
-        "summary": "接单",
-        "description": "将待接单（orderstate=0）的服务订单改为已接单（orderstate=3），记录接单时间。",
-        "operationId": "serverOrder.accept",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "服务订单 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "接单成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServerOrder/startService": {
-      "post": {
-        "tags": ["服务订单"],
-        "summary": "立即服务",
-        "description": "将已接单（orderstate=3）改为服务中（orderstate=4），记录服务开始时间。",
-        "operationId": "serverOrder.startService",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "服务订单 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "操作成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/ServerOrder/complete": {
-      "post": {
-        "tags": ["服务订单"],
-        "summary": "确认完成",
-        "description": "将服务中（orderstate=4）改为已完成（orderstate=5），记录完成时间。",
-        "operationId": "serverOrder.complete",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "服务订单 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "服务已完成", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/RentCarOrder/list": {
-      "get": {
-        "tags": ["租赁订单"],
-        "summary": "租赁订单列表",
-        "description": "获取当前商家的租赁订单列表，支持按状态过滤，分页返回。",
-        "operationId": "rentCarOrder.list",
-        "parameters": [
-          {
-            "name": "status",
-            "in": "query",
-            "description": "订单状态过滤：all=全部, accepted=已接单, renting=租赁中, completed=已完成",
-            "schema": { "type": "string", "enum": ["all", "accepted", "renting", "completed"], "default": "all" }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": { "type": "integer", "default": 10 }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "schema": { "type": "integer", "default": 1 }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "allOf": [
-                            { "$ref": "#/components/schemas/PaginationWrapper" },
-                            {
-                              "type": "object",
-                              "properties": {
-                                "data": { "type": "array", "items": { "$ref": "#/components/schemas/RentCarOrderItem" } }
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/RentCarOrder/detail": {
-      "get": {
-        "tags": ["租赁订单"],
-        "summary": "租赁订单详情",
-        "description": "获取单条租赁订单完整详情，含车辆信息、取还车时间地点、订单信息。",
-        "operationId": "rentCarOrder.detail",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "租赁订单 ID",
-            "schema": { "type": "integer" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": { "data": { "$ref": "#/components/schemas/RentCarOrderItem" } }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/RentCarOrder/accept": {
-      "post": {
-        "tags": ["租赁订单"],
-        "summary": "接单",
-        "description": "将待接单（orderstate=0）改为已接单（orderstate=3），记录接单时间。",
-        "operationId": "rentCarOrder.accept",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "租赁订单 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "接单成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/RentCarOrder/carPickup": {
-      "post": {
-        "tags": ["租赁订单"],
-        "summary": "确认取车",
-        "description": "商家确认已将车辆交给租客，已接单（orderstate=3）→ 租赁中（orderstate=4），记录取车确认时间。",
-        "operationId": "rentCarOrder.carPickup",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "租赁订单 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "已确认取车", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/RentCarOrder/carReturn": {
-      "post": {
-        "tags": ["租赁订单"],
-        "summary": "确认还车",
-        "description": "商家确认已收回车辆，租赁中（orderstate=4）→ 已完成（orderstate=5），记录还车确认时间。",
-        "operationId": "rentCarOrder.carReturn",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "租赁订单 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "已确认还车，订单完成", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/stats": {
-      "get": {
-        "tags": ["汽车托管"],
-        "summary": "托管统计数据",
-        "description": "返回当前商家已托管车辆数和当前租赁中车辆数，用于汽车托管页顶部统计区。",
-        "operationId": "carHosting.stats",
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "hosting_count": { "type": "integer", "description": "已托管车辆总数", "example": 24 },
-                            "renting_count": { "type": "integer", "description": "当前租赁中车辆数", "example": 12 }
-                          }
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/pendingList": {
-      "get": {
-        "tags": ["汽车托管"],
-        "summary": "待接收托管列表",
-        "description": "获取待处理的托管请求列表，支持 Tab 过滤：全部、待托管（未被接管）、验收中（当前商家已接管但未完成验车）。",
-        "operationId": "carHosting.pendingList",
-        "parameters": [
-          {
-            "name": "tab",
-            "in": "query",
-            "description": "分类：all=全部, pending=待托管, inspecting=验收中",
-            "schema": { "type": "string", "enum": ["all", "pending", "inspecting"], "default": "all" }
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": { "type": "integer", "default": 10 }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "schema": { "type": "integer", "default": 1 }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "allOf": [
-                            { "$ref": "#/components/schemas/PaginationWrapper" },
-                            {
-                              "type": "object",
-                              "properties": {
-                                "data": { "type": "array", "items": { "$ref": "#/components/schemas/CarHostingItem" } }
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/detail": {
-      "get": {
-        "tags": ["汽车托管"],
-        "summary": "托管详情（立即验车页面）",
-        "description": "获取单条托管记录详情，含车辆信息、行驶证/保险有效期、车主联系方式、托管时间地址。",
-        "operationId": "carHosting.detail",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "description": "托管记录 ID",
-            "schema": { "type": "integer" }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
-                    {
-                      "type": "object",
-                      "properties": { "data": { "$ref": "#/components/schemas/CarHostingItem" } }
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/startInspect": {
-      "post": {
-        "tags": ["汽车托管"],
-        "summary": "立即验车（商家接管）",
-        "description": "商家接管一条待托管记录，将其标记为验收中，同时记录接管商家 ID 和验车开始时间。每条托管记录只能被一个商家接管。",
-        "operationId": "carHosting.startInspect",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "托管记录 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "已开始验车，请完成验车项目", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/confirmInspect": {
-      "post": {
-        "tags": ["汽车托管"],
-        "summary": "确认验车",
-        "description": "提交验车项目检查结果，全部提交后车辆状态变更为已托管（status=1, audit=1）。items 支持 JSON 字符串或数组形式传参。",
-        "operationId": "carHosting.confirmInspect",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id", "items"],
-                "properties": {
-                  "id": { "type": "integer", "description": "托管记录 ID" },
-                  "items": {
-                    "description": "验车项目数组（JSON 字符串或数组均可）",
-                    "example": "[{\"name\":\"外观漆面\",\"passed\":true},{\"name\":\"内饰状况\",\"passed\":true},{\"name\":\"发动机\",\"passed\":true},{\"name\":\"变速箱\",\"passed\":true},{\"name\":\"底盘悬挂\",\"passed\":true},{\"name\":\"电气设备\",\"passed\":true},{\"name\":\"轮胎刹车\",\"passed\":true},{\"name\":\"空调系统\",\"passed\":true}]"
+                  "mobile": {
+                    "type": "string",
+                    "description": "手机号（11位）",
+                    "example": "13800138000"
+                  },
+                  "event": {
+                    "type": "string",
+                    "description": "业务场景",
+                    "enum": [
+                      "mobilelogin",
+                      "register",
+                      "resetpwd",
+                      "changemobile"
+                    ],
+                    "example": "mobilelogin"
                   }
                 }
               }
@@ -1533,33 +662,117 @@
             "description": "成功",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "验车完成，车辆已托管", "time": 1714210000, "data": null }
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "发送成功",
+                  "time": 1714210000,
+                  "data": null
+                }
               }
             }
           }
         }
       }
     },
-
-    "/api/CarHosting/hostingList": {
-      "get": {
-        "tags": ["汽车托管"],
-        "summary": "已托管订单列表",
-        "description": "获取当前商家已成功托管的车辆列表（status=1），含编辑和解绑操作入口。",
-        "operationId": "carHosting.hostingList",
-        "parameters": [
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": { "type": "integer", "default": 10 }
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "schema": { "type": "integer", "default": 1 }
-          }
+    "/api/Sms/check": {
+      "post": {
+        "tags": [
+          "短信验证码"
         ],
+        "summary": "校验短信验证码",
+        "description": "校验验证码是否正确（仅用于前端实时验证，登录 / 注册等主流程会在对应接口内再次校验）。",
+        "operationId": "sms.check",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mobile",
+                  "event",
+                  "captcha"
+                ],
+                "properties": {
+                  "mobile": {
+                    "type": "string",
+                    "description": "手机号",
+                    "example": "13800138000"
+                  },
+                  "event": {
+                    "type": "string",
+                    "description": "业务场景，与发送时一致",
+                    "example": "mobilelogin"
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "description": "6位验证码",
+                    "example": "123456"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/mobilelogin": {
+      "post": {
+        "tags": [
+          "登录注册"
+        ],
+        "summary": "手机验证码登录（三端通用）",
+        "description": "用户端、车主端、服务商端均使用此接口登录。使用手机号 + 短信验证码登录，若该手机号尚未注册则自动创建账号。登录成功后返回 `userinfo.token`，后续所有需鉴权的接口请在请求头携带 `token` 字段。",
+        "operationId": "user.mobilelogin",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mobile",
+                  "captcha"
+                ],
+                "properties": {
+                  "mobile": {
+                    "type": "string",
+                    "description": "手机号",
+                    "example": "13800138000"
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "description": "短信验证码（event=mobilelogin）",
+                    "example": "123456"
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "成功",
@@ -1567,20 +780,100 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
                     {
                       "type": "object",
                       "properties": {
                         "data": {
-                          "allOf": [
-                            { "$ref": "#/components/schemas/PaginationWrapper" },
-                            {
-                              "type": "object",
-                              "properties": {
-                                "data": { "type": "array", "items": { "$ref": "#/components/schemas/CarHostingItem" } }
-                              }
+                          "type": "object",
+                          "properties": {
+                            "userinfo": {
+                              "$ref": "#/components/schemas/UserInfo"
                             }
-                          ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "登录成功",
+                  "time": 1714210000,
+                  "data": {
+                    "userinfo": {
+                      "id": 1,
+                      "nickname": "张珊珊",
+                      "mobile": "138****8000",
+                      "avatar": "",
+                      "token": "xxx",
+                      "expiretime": 1716802000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/login": {
+      "post": {
+        "tags": [
+          "登录注册"
+        ],
+        "summary": "账号密码登录",
+        "description": "使用用户名或手机号 + 密码登录。",
+        "operationId": "user.login",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "account",
+                  "password"
+                ],
+                "properties": {
+                  "account": {
+                    "type": "string",
+                    "description": "用户名或手机号",
+                    "example": "13800138000"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "密码",
+                    "example": "123456"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "userinfo": {
+                              "$ref": "#/components/schemas/UserInfo"
+                            }
+                          }
                         }
                       }
                     }
@@ -1592,94 +885,214 @@
         }
       }
     },
-
-    "/api/CarHosting/unbind": {
+    "/api/User/logout": {
       "post": {
-        "tags": ["汽车托管"],
-        "summary": "解绑托管",
-        "description": "解除车辆托管关系（status 改为 2=已过期）。若该车辆存在进行中的租赁订单（orderstate=0/3/4）则拒绝解绑。",
-        "operationId": "carHosting.unbind",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id": { "type": "integer", "description": "托管记录 ID" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "解绑成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/edit": {
-      "put": {
-        "tags": ["汽车托管"],
-        "summary": "编辑托管信息",
-        "description": "修改托管记录中的联系人、联系方式、地址、托管期限等信息。",
-        "operationId": "carHosting.edit",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/x-www-form-urlencoded": {
-              "schema": {
-                "type": "object",
-                "required": ["id"],
-                "properties": {
-                  "id":             { "type": "integer", "description": "托管记录 ID" },
-                  "name":           { "type": "string",  "description": "联系人" },
-                  "mobile":         { "type": "string",  "description": "联系方式" },
-                  "address":        { "type": "string",  "description": "车辆地址" },
-                  "custody_period": { "type": "string",  "description": "托管期限", "example": "2年" }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "成功",
-            "content": {
-              "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "修改成功", "time": 1714210000, "data": null }
-              }
-            }
-          }
-        }
-      }
-    },
-
-    "/api/CarHosting/vehicleManagement": {
-      "get": {
-        "tags": ["汽车托管"],
-        "summary": "托管车辆管理详情",
-        "description": "获取某辆托管车辆的完整档案，包含：车辆信息（含行驶证/保险图片）、保养提醒设置、当前租赁中订单（如有）。",
-        "operationId": "carHosting.vehicleManagement",
-        "parameters": [
-          {
-            "name": "hosting_id",
-            "in": "query",
-            "required": true,
-            "description": "托管记录 ID",
-            "schema": { "type": "integer" }
-          }
+        "tags": [
+          "登录注册"
         ],
+        "summary": "退出登录",
+        "description": "使当前 token 失效，退出登录。",
+        "operationId": "user.logout",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "退出成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/User/resetpwd": {
+      "post": {
+        "tags": [
+          "登录注册"
+        ],
+        "summary": "重置密码",
+        "description": "通过手机验证码重置账号密码（event=resetpwd）。",
+        "operationId": "user.resetpwd",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "mobile",
+                  "newpassword",
+                  "captcha"
+                ],
+                "properties": {
+                  "mobile": {
+                    "type": "string",
+                    "description": "已注册手机号",
+                    "example": "13800138000"
+                  },
+                  "newpassword": {
+                    "type": "string",
+                    "description": "新密码（6-30位）",
+                    "example": "new_pass_123"
+                  },
+                  "captcha": {
+                    "type": "string",
+                    "description": "短信验证码（event=resetpwd）",
+                    "example": "654321"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "重置密码成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/apply": {
+      "post": {
+        "tags": [
+          "商家入驻"
+        ],
+        "summary": "提交入驻申请",
+        "description": "用户首次提交商家入驻申请，每个账号只能提交一次。提交后状态为「待审核(0)」，由平台管理员审核。",
+        "operationId": "serviceProvider.apply",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "cate_id",
+                  "address",
+                  "mobile",
+                  "unified_credit_code",
+                  "legal_representative",
+                  "document_type",
+                  "id_number",
+                  "business_license_image"
+                ],
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "description": "店铺头像 URL"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "店铺名称",
+                    "example": "年审代办服务中心"
+                  },
+                  "cate_id": {
+                    "type": "integer",
+                    "description": "服务类别 ID（由后台配置）",
+                    "example": 1
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "店铺地址",
+                    "example": "西安市未央区万达广场12号"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "联系电话",
+                    "example": "13800138000"
+                  },
+                  "business_hours": {
+                    "type": "string",
+                    "description": "营业时间",
+                    "example": "8:00-20:00"
+                  },
+                  "desc": {
+                    "type": "string",
+                    "description": "店铺简介"
+                  },
+                  "unified_credit_code": {
+                    "type": "string",
+                    "description": "统一社会信用代码",
+                    "example": "91610100XXXXXXXXXX"
+                  },
+                  "legal_representative": {
+                    "type": "string",
+                    "description": "法人代表姓名",
+                    "example": "张三"
+                  },
+                  "document_type": {
+                    "type": "string",
+                    "description": "证件类型（身份证等）",
+                    "example": "身份证"
+                  },
+                  "id_number": {
+                    "type": "string",
+                    "description": "证件号码"
+                  },
+                  "business_license_image": {
+                    "type": "string",
+                    "description": "营业执照图片 URL"
+                  },
+                  "industry_license": {
+                    "type": "string",
+                    "description": "行业许可证图片 URL（选填）"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "入驻申请提交成功，请等待审核",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/status": {
+      "get": {
+        "tags": [
+          "商家入驻"
+        ],
+        "summary": "查询入驻审核状态",
+        "description": "查询当前用户的入驻申请审核状态。\n\n**status 取值：**\n| 值 | 说明 |\n|---|---|\n| 0 | 待审核 |\n| 1 | 通过（待签约）|\n| 2 | 已签约（入驻成功）|\n| 3 | 已拒绝 |",
+        "operationId": "serviceProvider.status",
         "responses": {
           "200": {
             "description": "成功",
@@ -1687,30 +1100,375 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
                     {
                       "type": "object",
                       "properties": {
                         "data": {
                           "type": "object",
                           "properties": {
-                            "hosting": { "$ref": "#/components/schemas/CarHostingItem" },
-                            "active_order": {
-                              "description": "当前租赁中订单，无则为 null",
-                              "nullable": true,
+                            "status": {
+                              "type": "integer",
+                              "description": "审核状态",
+                              "example": 1
+                            },
+                            "status_text": {
+                              "type": "string",
+                              "description": "状态文字",
+                              "example": "通过待签约"
+                            },
+                            "reason_rejection": {
+                              "type": "string",
+                              "description": "拒绝原因（status=3 时有值）"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/getContractData": {
+      "get": {
+        "tags": [
+          "商家入驻"
+        ],
+        "summary": "获取合同签约数据",
+        "description": "审核通过（status=1）后，获取待签约合同的预填数据（合同编号、甲乙方信息、有效期等），用于在签约页面展示。",
+        "operationId": "serviceProvider.getContractData",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "integer",
+                              "description": "合同类型，固定为 1",
+                              "example": 1
+                            },
+                            "contract_type_text": {
+                              "type": "string",
+                              "example": "商家平台入驻合同"
+                            },
+                            "contract_no": {
+                              "type": "string",
+                              "description": "合同编号（签约时原样传回）",
+                              "example": "QY20260424A3B2C1"
+                            },
+                            "party": {
+                              "type": "string",
+                              "description": "甲方（平台名称）",
+                              "example": "享悠车坊租车公司"
+                            },
+                            "partyB": {
+                              "type": "string",
+                              "description": "乙方（商家店铺名称）"
+                            },
+                            "mobile": {
+                              "type": "string",
+                              "description": "商家联系电话"
+                            },
+                            "cate_id": {
+                              "type": "integer",
+                              "description": "服务类别 ID"
+                            },
+                            "cate_name": {
+                              "type": "string",
+                              "description": "服务类别名称"
+                            },
+                            "address": {
+                              "type": "string",
+                              "description": "店铺地址"
+                            },
+                            "deadline_start": {
+                              "type": "string",
+                              "description": "合同起始日期",
+                              "example": "2026-04-24"
+                            },
+                            "deadline_end": {
+                              "type": "string",
+                              "description": "合同截止日期",
+                              "example": "2028-04-24"
+                            },
+                            "deadline": {
+                              "type": "string",
+                              "description": "合同期限（年）",
+                              "example": "2"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/contractAgency": {
+      "post": {
+        "tags": [
+          "商家入驻"
+        ],
+        "summary": "合同签约",
+        "description": "用户确认合同内容并提交签名，完成签约。签约成功后商家状态变为「已签约(2)」，可正常使用商家端功能。\n\n**注意：** 签约数据须与 `getContractData` 返回的数据保持一致，`signature_image` 为用户手写签名的 base64 或上传后的图片 URL。",
+        "operationId": "serviceProvider.contractAgency",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "contract_type_text",
+                  "contract_no",
+                  "partyB",
+                  "mobile",
+                  "cate_id",
+                  "cate_name",
+                  "address",
+                  "deadline_start",
+                  "deadline_end",
+                  "deadline",
+                  "signature_image"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "integer",
+                    "description": "合同类型，固定传 1",
+                    "example": 1
+                  },
+                  "contract_type_text": {
+                    "type": "string",
+                    "description": "合同类型文字",
+                    "example": "商家平台入驻合同"
+                  },
+                  "contract_no": {
+                    "type": "string",
+                    "description": "合同编号（从 getContractData 获取）",
+                    "example": "QY20260424A3B2C1"
+                  },
+                  "partyB": {
+                    "type": "string",
+                    "description": "乙方（商家店铺名称）"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "商家联系电话"
+                  },
+                  "cate_id": {
+                    "type": "integer",
+                    "description": "服务类别 ID"
+                  },
+                  "cate_name": {
+                    "type": "string",
+                    "description": "服务类别名称"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "店铺地址"
+                  },
+                  "deadline_start": {
+                    "type": "string",
+                    "description": "合同起始日期",
+                    "example": "2026-04-24"
+                  },
+                  "deadline_end": {
+                    "type": "string",
+                    "description": "合同截止日期",
+                    "example": "2028-04-24"
+                  },
+                  "deadline": {
+                    "type": "string",
+                    "description": "合同期限（年）",
+                    "example": "2"
+                  },
+                  "signature_image": {
+                    "type": "string",
+                    "description": "签名图片 URL（用户手写签名上传后的地址）"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "合同签约成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/home": {
+      "get": {
+        "tags": [
+          "首页"
+        ],
+        "summary": "商家首页聚合数据",
+        "description": "返回商家基本信息、今日统计（收入/订单量/待处理）、实时待接单的服务订单和租赁订单列表。",
+        "operationId": "serviceProvider.home",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "provider": {
                               "type": "object",
+                              "description": "商家基本信息",
                               "properties": {
-                                "id":              { "type": "integer" },
-                                "sn":              { "type": "string" },
-                                "take_time_text":  { "type": "string",  "description": "取车时间" },
-                                "return_time_text":{ "type": "string",  "description": "约定还车时间" },
-                                "amount":          { "type": "number" },
-                                "user": {
-                                  "type": "object",
-                                  "description": "租客信息",
-                                  "properties": {
-                                    "nickname": { "type": "string" },
-                                    "mobile":   { "type": "string" }
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "example": "年审代办服务中心"
+                                },
+                                "image": {
+                                  "type": "string",
+                                  "description": "店铺头像 URL"
+                                },
+                                "business_hours": {
+                                  "type": "string",
+                                  "example": "8:00-20:00"
+                                },
+                                "address": {
+                                  "type": "string",
+                                  "example": "西安市未央区万达广场12号"
+                                },
+                                "accept_order_switch": {
+                                  "type": "integer",
+                                  "description": "接单开关 0=关 1=开",
+                                  "example": 1
+                                }
+                              }
+                            },
+                            "stats": {
+                              "type": "object",
+                              "description": "今日统计",
+                              "properties": {
+                                "today_income": {
+                                  "type": "number",
+                                  "description": "今日总收入（元）",
+                                  "example": 168
+                                },
+                                "order_count": {
+                                  "type": "integer",
+                                  "description": "今日订单量",
+                                  "example": 8
+                                },
+                                "pending_count": {
+                                  "type": "integer",
+                                  "description": "待处理订单数",
+                                  "example": 3
+                                }
+                              }
+                            },
+                            "server_orders": {
+                              "type": "array",
+                              "description": "实时待接单服务订单（最多10条）",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "sn": {
+                                    "type": "string"
+                                  },
+                                  "order_type": {
+                                    "type": "string",
+                                    "example": "service"
+                                  },
+                                  "application_time_text": {
+                                    "type": "string",
+                                    "example": "2026-03-24 10:30"
+                                  },
+                                  "amount": {
+                                    "type": "number"
+                                  },
+                                  "orderstate": {
+                                    "type": "integer",
+                                    "example": 0
+                                  },
+                                  "server": {
+                                    "$ref": "#/components/schemas/ServerItem"
+                                  }
+                                }
+                              }
+                            },
+                            "rent_orders": {
+                              "type": "array",
+                              "description": "实时待接单租赁订单（最多10条）",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "integer"
+                                  },
+                                  "sn": {
+                                    "type": "string"
+                                  },
+                                  "order_type": {
+                                    "type": "string",
+                                    "example": "rent"
+                                  },
+                                  "take_time": {
+                                    "type": "integer"
+                                  },
+                                  "amount": {
+                                    "type": "number"
+                                  },
+                                  "orderstate": {
+                                    "type": "integer",
+                                    "example": 0
+                                  },
+                                  "car": {
+                                    "$ref": "#/components/schemas/UserCarBrief"
                                   }
                                 }
                               }
@@ -1727,26 +1485,33 @@
         }
       }
     },
-
-    "/api/CarHosting/setMaintainReminder": {
+    "/api/ServiceProvider/toggleAcceptOrder": {
       "post": {
-        "tags": ["汽车托管"],
-        "summary": "设置保养提醒",
-        "description": "为指定托管车辆设置保养提醒类型（里程/时间）、提醒值，并记录上次/下次保养时间。",
-        "operationId": "carHosting.setMaintainReminder",
+        "tags": [
+          "首页"
+        ],
+        "summary": "切换接单开关",
+        "description": "控制首页右上角开始接单按钮状态，关闭后不再接收新订单推送。",
+        "operationId": "serviceProvider.toggleAcceptOrder",
         "requestBody": {
           "required": true,
           "content": {
             "application/x-www-form-urlencoded": {
               "schema": {
                 "type": "object",
-                "required": ["hosting_id", "remind_type", "remind_value"],
+                "required": [
+                  "switch"
+                ],
                 "properties": {
-                  "hosting_id":        { "type": "integer", "description": "托管记录 ID" },
-                  "remind_type":       { "type": "integer", "enum": [0, 1], "description": "0=里程提醒, 1=时间提醒" },
-                  "remind_value":      { "type": "string",  "description": "提醒值，里程时填「km」单位数值，时间时填间隔月数", "example": "5000km" },
-                  "last_maintain_time":{ "type": "string",  "description": "上次保养时间，支持时间戳或日期字符串", "example": "2024-12-15" },
-                  "next_maintain_time":{ "type": "string",  "description": "下次保养时间，支持时间戳或日期字符串", "example": "2025-08-15" }
+                  "switch": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "0=关闭接单, 1=开启接单",
+                    "example": 1
+                  }
                 }
               }
             }
@@ -1757,18 +1522,2359 @@
             "description": "成功",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/BaseResponse" },
-                "example": { "code": 1, "msg": "保养提醒设置成功", "time": 1714210000, "data": null }
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "已开启接单",
+                  "time": 1714210000,
+                  "data": null
+                }
               }
             }
           }
         }
       }
     },
-
+    "/api/ServiceProvider/myInfo": {
+      "get": {
+        "tags": [
+          "我的"
+        ],
+        "summary": "我的商家信息（个人中心）",
+        "description": "返回商家头像、昵称、角色标签、今日/本周/本月收入统计。",
+        "operationId": "serviceProvider.myInfo",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "nickname": {
+                              "type": "string",
+                              "description": "用户昵称",
+                              "example": "张珊珊"
+                            },
+                            "avatar": {
+                              "type": "string",
+                              "description": "头像 URL"
+                            },
+                            "provider_id": {
+                              "type": "string",
+                              "description": "商家 ID（8位补零）",
+                              "example": "00020321"
+                            },
+                            "provider_name": {
+                              "type": "string",
+                              "description": "店铺名称",
+                              "example": "年审代办服务中心"
+                            },
+                            "cate_name": {
+                              "type": "string",
+                              "description": "服务类别（角色标签）",
+                              "example": "代办服务"
+                            },
+                            "today_income": {
+                              "type": "number",
+                              "description": "今日收入（元）",
+                              "example": 168
+                            },
+                            "week_income": {
+                              "type": "number",
+                              "description": "本周收入（元）",
+                              "example": 288
+                            },
+                            "month_income": {
+                              "type": "number",
+                              "description": "本月收入（元）",
+                              "example": 2400.6
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/myDetail": {
+      "get": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "认证信息详情",
+        "description": "返回当前商家完整的店铺认证信息（店铺信息、营业执照、行业许可证等）。",
+        "operationId": "serviceProvider.myDetail",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "店铺名称"
+                            },
+                            "image": {
+                              "type": "string",
+                              "description": "店铺头像 URL"
+                            },
+                            "cate_id": {
+                              "type": "integer"
+                            },
+                            "address": {
+                              "type": "string"
+                            },
+                            "mobile": {
+                              "type": "string"
+                            },
+                            "business_hours": {
+                              "type": "string"
+                            },
+                            "desc": {
+                              "type": "string",
+                              "description": "店铺简介"
+                            },
+                            "unified_credit_code": {
+                              "type": "string",
+                              "description": "统一社会信用代码"
+                            },
+                            "legal_representative": {
+                              "type": "string",
+                              "description": "法人代表"
+                            },
+                            "document_type": {
+                              "type": "string",
+                              "description": "证件类型"
+                            },
+                            "id_number": {
+                              "type": "string",
+                              "description": "证件号码"
+                            },
+                            "business_license_image": {
+                              "type": "string",
+                              "description": "营业执照图片 URL"
+                            },
+                            "industry_license": {
+                              "type": "string",
+                              "description": "行业许可证图片 URL"
+                            },
+                            "status": {
+                              "type": "integer",
+                              "description": "0=待审核, 1=通过待签约, 2=已签约, 3=已拒绝"
+                            },
+                            "status_text": {
+                              "type": "string"
+                            },
+                            "reason_rejection": {
+                              "type": "string",
+                              "description": "拒绝原因"
+                            },
+                            "number_services": {
+                              "type": "integer",
+                              "description": "服务数量"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/editInfo": {
+      "put": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "修改商家资料",
+        "description": "仅在审核状态为「待审核(0)」或「已拒绝(3)」时可修改，提交后状态重置为待审核。",
+        "operationId": "serviceProvider.editInfo",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "description": "店铺头像 URL"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "店铺名称"
+                  },
+                  "cate_id": {
+                    "type": "integer",
+                    "description": "店铺类型 ID"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "店铺地址"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "联系电话"
+                  },
+                  "business_hours": {
+                    "type": "string",
+                    "description": "营业时间"
+                  },
+                  "desc": {
+                    "type": "string",
+                    "description": "店铺简介"
+                  },
+                  "unified_credit_code": {
+                    "type": "string",
+                    "description": "统一社会信用代码"
+                  },
+                  "legal_representative": {
+                    "type": "string",
+                    "description": "法人代表"
+                  },
+                  "document_type": {
+                    "type": "string",
+                    "description": "证件类型"
+                  },
+                  "id_number": {
+                    "type": "string",
+                    "description": "证件号码"
+                  },
+                  "business_license_image": {
+                    "type": "string",
+                    "description": "营业执照图片 URL"
+                  },
+                  "industry_license": {
+                    "type": "string",
+                    "description": "行业许可证图片 URL"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "资料已提交，请等待审核",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/getOrderSetting": {
+      "get": {
+        "tags": [
+          "接单设置"
+        ],
+        "summary": "获取接单设置",
+        "description": "获取当前商家的接单时间段设置。",
+        "operationId": "serviceProvider.getOrderSetting",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "accept_order_switch": {
+                              "type": "integer",
+                              "description": "0=关, 1=开",
+                              "example": 1
+                            },
+                            "accept_order_start": {
+                              "type": "string",
+                              "description": "接单开始时间",
+                              "example": "10:00"
+                            },
+                            "accept_order_end": {
+                              "type": "string",
+                              "description": "接单结束时间",
+                              "example": "17:00"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServiceProvider/saveOrderSetting": {
+      "post": {
+        "tags": [
+          "接单设置"
+        ],
+        "summary": "保存接单设置",
+        "description": "保存接单时间段与开关状态。switch=0 时 start_time/end_time 可不传。",
+        "operationId": "serviceProvider.saveOrderSetting",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "switch"
+                ],
+                "properties": {
+                  "switch": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "0=关闭, 1=开启",
+                    "example": 1
+                  },
+                  "start_time": {
+                    "type": "string",
+                    "description": "接单开始时间，格式 HH:mm",
+                    "example": "10:00"
+                  },
+                  "end_time": {
+                    "type": "string",
+                    "description": "接单结束时间，格式 HH:mm",
+                    "example": "17:00"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "设置已保存",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServerOrder/list": {
+      "get": {
+        "tags": [
+          "服务订单"
+        ],
+        "summary": "服务订单列表",
+        "description": "获取当前商家的服务订单列表，支持按状态过滤，分页返回。",
+        "operationId": "serverOrder.list",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "订单状态过滤：all=全部, accepted=已接单, serving=服务中, completed=已完成",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "accepted",
+                "serving",
+                "completed"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "每页条数",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "页码",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/ServerOrderItem"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServerOrder/detail": {
+      "get": {
+        "tags": [
+          "服务订单"
+        ],
+        "summary": "服务订单详情",
+        "description": "获取单条服务订单的完整详情，包含服务信息、预约信息、订单信息。",
+        "operationId": "serverOrder.detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "服务订单 ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/ServerOrderItem"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServerOrder/accept": {
+      "post": {
+        "tags": [
+          "服务订单"
+        ],
+        "summary": "接单",
+        "description": "将待接单（orderstate=0）的服务订单改为已接单（orderstate=3），记录接单时间。",
+        "operationId": "serverOrder.accept",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "服务订单 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "接单成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServerOrder/startService": {
+      "post": {
+        "tags": [
+          "服务订单"
+        ],
+        "summary": "立即服务",
+        "description": "将已接单（orderstate=3）改为服务中（orderstate=4），记录服务开始时间。",
+        "operationId": "serverOrder.startService",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "服务订单 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "操作成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServerOrder/complete": {
+      "post": {
+        "tags": [
+          "服务订单"
+        ],
+        "summary": "确认完成",
+        "description": "将服务中（orderstate=4）改为已完成（orderstate=5），记录完成时间。",
+        "operationId": "serverOrder.complete",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "服务订单 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "服务已完成",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCarOrder/list": {
+      "get": {
+        "tags": [
+          "租赁订单"
+        ],
+        "summary": "租赁订单列表",
+        "description": "获取当前商家的租赁订单列表，支持按状态过滤，分页返回。",
+        "operationId": "rentCarOrder.list",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "订单状态过滤：all=全部, accepted=已接单, renting=租赁中, completed=已完成",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "accepted",
+                "renting",
+                "completed"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/RentCarOrderItem"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCarOrder/detail": {
+      "get": {
+        "tags": [
+          "租赁订单"
+        ],
+        "summary": "租赁订单详情",
+        "description": "获取单条租赁订单完整详情，含车辆信息、取还车时间地点、订单信息。",
+        "operationId": "rentCarOrder.detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "租赁订单 ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/RentCarOrderItem"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCarOrder/accept": {
+      "post": {
+        "tags": [
+          "租赁订单"
+        ],
+        "summary": "接单",
+        "description": "将待接单（orderstate=0）改为已接单（orderstate=3），记录接单时间。",
+        "operationId": "rentCarOrder.accept",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "租赁订单 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "接单成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCarOrder/carPickup": {
+      "post": {
+        "tags": [
+          "租赁订单"
+        ],
+        "summary": "确认取车",
+        "description": "商家确认已将车辆交给租客，已接单（orderstate=3）→ 租赁中（orderstate=4），记录取车确认时间。",
+        "operationId": "rentCarOrder.carPickup",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "租赁订单 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "已确认取车",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCarOrder/carReturn": {
+      "post": {
+        "tags": [
+          "租赁订单"
+        ],
+        "summary": "确认还车",
+        "description": "商家确认已收回车辆，租赁中（orderstate=4）→ 已完成（orderstate=5），记录还车确认时间。",
+        "operationId": "rentCarOrder.carReturn",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "租赁订单 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "已确认还车，订单完成",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/stats": {
+      "get": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "托管统计数据",
+        "description": "返回当前商家已托管车辆数和当前租赁中车辆数，用于汽车托管页顶部统计区。",
+        "operationId": "carHosting.stats",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "hosting_count": {
+                              "type": "integer",
+                              "description": "已托管车辆总数",
+                              "example": 24
+                            },
+                            "renting_count": {
+                              "type": "integer",
+                              "description": "当前租赁中车辆数",
+                              "example": 12
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/pendingList": {
+      "get": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "待接收托管列表",
+        "description": "获取待处理的托管请求列表，支持 Tab 过滤：全部、待托管（未被接管）、验收中（当前商家已接管但未完成验车）。",
+        "operationId": "carHosting.pendingList",
+        "parameters": [
+          {
+            "name": "tab",
+            "in": "query",
+            "description": "分类：all=全部, pending=待托管, inspecting=验收中",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "pending",
+                "inspecting"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/CarHostingItem"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/detail": {
+      "get": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "托管详情（立即验车页面）",
+        "description": "获取单条托管记录详情，含车辆信息、行驶证/保险有效期、车主联系方式、托管时间地址。",
+        "operationId": "carHosting.detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "托管记录 ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/CarHostingItem"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/startInspect": {
+      "post": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "立即验车（商家接管）",
+        "description": "商家接管一条待托管记录，将其标记为验收中，同时记录接管商家 ID 和验车开始时间。每条托管记录只能被一个商家接管。",
+        "operationId": "carHosting.startInspect",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "托管记录 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "已开始验车，请完成验车项目",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/confirmInspect": {
+      "post": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "确认验车",
+        "description": "提交验车项目检查结果，全部提交后车辆状态变更为已托管（status=1, audit=1）。items 支持 JSON 字符串或数组形式传参。",
+        "operationId": "carHosting.confirmInspect",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "items"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "托管记录 ID"
+                  },
+                  "items": {
+                    "description": "验车项目数组（JSON 字符串或数组均可）",
+                    "example": "[{\"name\":\"外观漆面\",\"passed\":true},{\"name\":\"内饰状况\",\"passed\":true},{\"name\":\"发动机\",\"passed\":true},{\"name\":\"变速箱\",\"passed\":true},{\"name\":\"底盘悬挂\",\"passed\":true},{\"name\":\"电气设备\",\"passed\":true},{\"name\":\"轮胎刹车\",\"passed\":true},{\"name\":\"空调系统\",\"passed\":true}]"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "验车完成，车辆已托管",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/hostingList": {
+      "get": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "已托管订单列表",
+        "description": "获取当前商家已成功托管的车辆列表（status=1），含编辑和解绑操作入口。",
+        "operationId": "carHosting.hostingList",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/CarHostingItem"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/unbind": {
+      "post": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "解绑托管",
+        "description": "解除车辆托管关系（status 改为 2=已过期）。若该车辆存在进行中的租赁订单（orderstate=0/3/4）则拒绝解绑。",
+        "operationId": "carHosting.unbind",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "托管记录 ID"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "解绑成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/edit": {
+      "put": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "编辑托管信息",
+        "description": "修改托管记录中的联系人、联系方式、地址、托管期限等信息。",
+        "operationId": "carHosting.edit",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "托管记录 ID"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "联系人"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "联系方式"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "车辆地址"
+                  },
+                  "custody_period": {
+                    "type": "string",
+                    "description": "托管期限",
+                    "example": "2年"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "修改成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/vehicleManagement": {
+      "get": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "托管车辆管理详情",
+        "description": "获取某辆托管车辆的完整档案，包含：车辆信息（含行驶证/保险图片）、保养提醒设置、当前租赁中订单（如有）。",
+        "operationId": "carHosting.vehicleManagement",
+        "parameters": [
+          {
+            "name": "hosting_id",
+            "in": "query",
+            "required": true,
+            "description": "托管记录 ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "hosting": {
+                              "$ref": "#/components/schemas/CarHostingItem"
+                            },
+                            "active_order": {
+                              "description": "当前租赁中订单，无则为 null",
+                              "nullable": true,
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "sn": {
+                                  "type": "string"
+                                },
+                                "take_time_text": {
+                                  "type": "string",
+                                  "description": "取车时间"
+                                },
+                                "return_time_text": {
+                                  "type": "string",
+                                  "description": "约定还车时间"
+                                },
+                                "amount": {
+                                  "type": "number"
+                                },
+                                "user": {
+                                  "type": "object",
+                                  "description": "租客信息",
+                                  "properties": {
+                                    "nickname": {
+                                      "type": "string"
+                                    },
+                                    "mobile": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/setMaintainReminder": {
+      "post": {
+        "tags": [
+          "汽车托管"
+        ],
+        "summary": "设置保养提醒",
+        "description": "为指定托管车辆设置保养提醒类型（里程/时间）、提醒值，并记录上次/下次保养时间。",
+        "operationId": "carHosting.setMaintainReminder",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "hosting_id",
+                  "remind_type",
+                  "remind_value"
+                ],
+                "properties": {
+                  "hosting_id": {
+                    "type": "integer",
+                    "description": "托管记录 ID"
+                  },
+                  "remind_type": {
+                    "type": "integer",
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "0=里程提醒, 1=时间提醒"
+                  },
+                  "remind_value": {
+                    "type": "string",
+                    "description": "提醒值，里程时填「km」单位数值，时间时填间隔月数",
+                    "example": "5000km"
+                  },
+                  "last_maintain_time": {
+                    "type": "string",
+                    "description": "上次保养时间，支持时间戳或日期字符串",
+                    "example": "2024-12-15"
+                  },
+                  "next_maintain_time": {
+                    "type": "string",
+                    "description": "下次保养时间，支持时间戳或日期字符串",
+                    "example": "2025-08-15"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "保养提醒设置成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/mockPay": {
+      "post": {
+        "tags": [
+          "测试工具"
+        ],
+        "summary": "模拟支付（测试专用）",
+        "description": "直接将订单标记为已支付，无需真实付款。**无需登录。**\n\n**type 取值：**\n| type | 订单表 | 支付后状态 |\n|---|---|---|\n| 1 | 服务订单（server_order） | orderstate=3（待服务），pay_status=1 |\n| 3 | 租赁订单（rent_car_order） | orderstate=0（待接单，不变），pay_status=1 |\n\n**sn** 为下单接口返回的订单编号，或直接从数据库 `cf_server_order.sn` / `cf_rent_car_order.sn` 查询。",
+        "operationId": "demo.mockPay",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "type",
+                  "sn"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "integer",
+                    "description": "订单类型：1=服务订单，3=租赁订单",
+                    "enum": [
+                      1,
+                      3
+                    ],
+                    "example": 1
+                  },
+                  "sn": {
+                    "type": "string",
+                    "description": "订单编号（YF 开头为服务订单，RC 开头为租赁订单）",
+                    "example": "YF20260510A1B2C3"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "sn": {
+                              "type": "string",
+                              "description": "订单编号"
+                            },
+                            "transaction_id": {
+                              "type": "string",
+                              "description": "模拟流水号（MOCK_xxx）"
+                            },
+                            "pay_time": {
+                              "type": "string",
+                              "description": "支付时间",
+                              "example": "2026-05-10 14:30:00"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "模拟支付成功",
+                  "time": 1714210000,
+                  "data": {
+                    "sn": "YF20260510A1B2C3",
+                    "transaction_id": "MOCK_1715320000_4521",
+                    "pay_time": "2026-05-10 14:30:00"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarServer/getCarServerList": {
+      "get": {
+        "tags": [
+          "服务浏览"
+        ],
+        "summary": "服务列表（按分类）",
+        "description": "获取指定服务分类下的车服务列表，分页返回。**无需登录**。",
+        "operationId": "carServer.getCarServerList",
+        "security": [],
+        "parameters": [
+          {
+            "name": "server_cate_id",
+            "in": "query",
+            "description": "服务分类 ID，不传则返回全部",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "每页条数",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "$ref": "#/components/schemas/ServerItem"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarServer/getDetail": {
+      "get": {
+        "tags": [
+          "服务浏览"
+        ],
+        "summary": "服务详情",
+        "description": "获取单个车服务的完整详情，含轮播图和图文介绍。",
+        "operationId": "carServer.getDetail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "服务 ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "服务名称"
+                            },
+                            "image": {
+                              "type": "string",
+                              "description": "封面图 URL"
+                            },
+                            "images": {
+                              "type": "string",
+                              "description": "轮播图 URL（逗号分隔或 JSON 数组）"
+                            },
+                            "desc": {
+                              "type": "string",
+                              "description": "简介"
+                            },
+                            "content": {
+                              "type": "string",
+                              "description": "图文介绍（HTML）"
+                            },
+                            "price": {
+                              "type": "number",
+                              "format": "float",
+                              "example": 199
+                            },
+                            "sales": {
+                              "type": "integer",
+                              "description": "销量"
+                            },
+                            "service_provider_id": {
+                              "type": "integer",
+                              "description": "所属商家 ID"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ServerOrder/buy": {
+      "post": {
+        "tags": [
+          "用户下单"
+        ],
+        "summary": "预约车服务（用户下单）",
+        "description": "用户预约指定车服务，生成服务订单（orderstate=0 待接单，pay_status=0 待付款）。下单后可调用 `/api/Payment/pay` 完成支付。",
+        "operationId": "serverOrder.buy",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "server_id",
+                  "car_name",
+                  "car_num",
+                  "application_time",
+                  "contact",
+                  "mobile"
+                ],
+                "properties": {
+                  "server_id": {
+                    "type": "integer",
+                    "description": "服务 ID",
+                    "example": 1
+                  },
+                  "car_name": {
+                    "type": "string",
+                    "description": "车辆品牌名称",
+                    "example": "特斯拉Model3 2023款"
+                  },
+                  "car_num": {
+                    "type": "string",
+                    "description": "车牌号",
+                    "example": "陕A·DH2827"
+                  },
+                  "application_time": {
+                    "type": "string",
+                    "description": "预约时间，格式 Y-m-d H:i:s",
+                    "example": "2026-05-10 10:30:00"
+                  },
+                  "contact": {
+                    "type": "string",
+                    "description": "联系人",
+                    "example": "张先生"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "联系手机号",
+                    "example": "13800138000"
+                  },
+                  "remark": {
+                    "type": "string",
+                    "description": "备注（可选）"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "description": "服务订单 ID，支付时传入"
+                            },
+                            "type": {
+                              "type": "integer",
+                              "description": "订单类型固定为 1（服务预约）",
+                              "example": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "预约成功",
+                  "time": 1714210000,
+                  "data": {
+                    "id": 12,
+                    "type": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCar/index": {
+      "get": {
+        "tags": [
+          "租车浏览"
+        ],
+        "summary": "租车列表（用户端）",
+        "description": "获取所有上架（status=1）的租车发布记录，含关联车辆基本信息，分页返回。",
+        "operationId": "rentCar.index",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "每页条数",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer",
+                                        "description": "租车发布 ID（下单时传 rent_car_id）"
+                                      },
+                                      "car_id": {
+                                        "type": "integer"
+                                      },
+                                      "type": {
+                                        "type": "integer",
+                                        "description": "计价方式: 0-按月, 1-季度, 2-天, 3-小时"
+                                      },
+                                      "rent": {
+                                        "type": "number",
+                                        "description": "租金",
+                                        "example": 199
+                                      },
+                                      "deposit": {
+                                        "type": "number",
+                                        "description": "押金"
+                                      },
+                                      "start_time": {
+                                        "type": "integer",
+                                        "description": "可租开始时间戳"
+                                      },
+                                      "end_time": {
+                                        "type": "integer",
+                                        "description": "可租结束时间戳"
+                                      },
+                                      "delivery_method": {
+                                        "type": "integer",
+                                        "description": "0-指定地点, 1-上门送车"
+                                      },
+                                      "status": {
+                                        "type": "integer",
+                                        "description": "1=上架"
+                                      },
+                                      "create_time": {
+                                        "type": "integer"
+                                      },
+                                      "car": {
+                                        "$ref": "#/components/schemas/UserCarBrief"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/RentCarOrder/buy": {
+      "post": {
+        "tags": [
+          "用户下单"
+        ],
+        "summary": "提交租车订单（用户下单）",
+        "description": "用户对某条租车发布记录下单，生成租赁订单（orderstate=0 待接单）。\n\n**注意：** 取车/还车时间支持时间戳（int）或日期字符串（如 `2026-05-10 14:00:00`）。订单金额 amount = 该条租车发布的 rent（押金字段独立）。",
+        "operationId": "rentCarOrder.buy",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "rent_car_id",
+                  "take_time",
+                  "take_address",
+                  "return_time",
+                  "return_address",
+                  "contact",
+                  "mobile"
+                ],
+                "properties": {
+                  "rent_car_id": {
+                    "type": "integer",
+                    "description": "租车发布记录 ID（来自 /api/RentCar/index 的 id 字段）",
+                    "example": 3
+                  },
+                  "take_time": {
+                    "type": "string",
+                    "description": "取车时间，时间戳或日期字符串",
+                    "example": "2026-05-10 14:00:00"
+                  },
+                  "take_address": {
+                    "type": "string",
+                    "description": "取车地点",
+                    "example": "西安市未央区万达广场"
+                  },
+                  "return_time": {
+                    "type": "string",
+                    "description": "约定还车时间，时间戳或日期字符串",
+                    "example": "2026-05-17 14:00:00"
+                  },
+                  "return_address": {
+                    "type": "string",
+                    "description": "还车地点",
+                    "example": "西安市未央区万达广场"
+                  },
+                  "contact": {
+                    "type": "string",
+                    "description": "联系人",
+                    "example": "张先生"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "联系手机号",
+                    "example": "13800138000"
+                  },
+                  "remark": {
+                    "type": "string",
+                    "description": "备注（可选）"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer",
+                              "description": "租赁订单 ID"
+                            },
+                            "sn": {
+                              "type": "string",
+                              "description": "订单编号",
+                              "example": "RC20260510A1B2C3"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "下单成功",
+                  "time": 1714210000,
+                  "data": {
+                    "id": 5,
+                    "sn": "RC20260510A1B2C3"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Payment/pay": {
+      "post": {
+        "tags": [
+          "支付"
+        ],
+        "summary": "统一支付",
+        "description": "对已创建的订单发起支付，返回支付所需参数（如微信 jsapi 参数）。\n\n**type 取值：**\n| type | 说明 |\n|---|---|\n| 1 | 服务预约订单（ServerOrder） |\n| 2 | 代驾订单（DesignatedDriverOrder） |\n\n**method 取值：** `web`（H5）/ `app`（原生App）/ `miniapp`（小程序）\n\n**注意：** `miniapp` 支付需要用户已完成微信授权登录，系统自动从 token 中获取 openid。",
+        "operationId": "payment.pay",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "type",
+                  "pay_type",
+                  "method"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "订单 ID（对应 type 的订单表主键）",
+                    "example": 12
+                  },
+                  "type": {
+                    "type": "integer",
+                    "description": "订单类型",
+                    "enum": [
+                      1,
+                      2
+                    ],
+                    "example": 1
+                  },
+                  "pay_type": {
+                    "type": "string",
+                    "description": "支付渠道",
+                    "enum": [
+                      "wxpay",
+                      "alipay"
+                    ],
+                    "example": "wxpay"
+                  },
+                  "method": {
+                    "type": "string",
+                    "description": "支付方式",
+                    "enum": [
+                      "web",
+                      "app",
+                      "miniapp"
+                    ],
+                    "example": "miniapp"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功，data 为支付方所需参数（因 method 不同结构不同）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/index": {
+      "get": {
+        "tags": [
+          "用户端托管"
+        ],
+        "summary": "我的托管列表（用户端）",
+        "description": "获取当前登录用户自己提交的托管申请列表，支持按状态过滤。",
+        "operationId": "carHosting.index",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "状态过滤：0=已发布(待托管), 1=已托管, 2=已过期。不传则返回全部。",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "data": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/PaginationWrapper"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "data": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer"
+                                      },
+                                      "car_id": {
+                                        "type": "integer"
+                                      },
+                                      "status": {
+                                        "type": "integer",
+                                        "description": "0=已发布, 1=已托管, 2=已过期"
+                                      },
+                                      "car": {
+                                        "$ref": "#/components/schemas/UserCarBrief"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/CarHosting/add": {
+      "post": {
+        "tags": [
+          "用户端托管"
+        ],
+        "summary": "提交托管申请（用户端）",
+        "description": "车主提交汽车托管申请，一辆车只能有一条有效托管记录。提交后状态为 0（已发布/待商家接管），等待商家主动验车。",
+        "operationId": "carHosting.add",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "car_id",
+                  "name",
+                  "mobile",
+                  "custody_time",
+                  "custody_period",
+                  "address"
+                ],
+                "properties": {
+                  "car_id": {
+                    "type": "integer",
+                    "description": "车辆 ID（来自用户名下车辆）",
+                    "example": 2
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "联系人",
+                    "example": "张先生"
+                  },
+                  "mobile": {
+                    "type": "string",
+                    "description": "联系手机号",
+                    "example": "13800138000"
+                  },
+                  "custody_time": {
+                    "type": "string",
+                    "description": "托管开始时间（日期格式）",
+                    "example": "2026-05-15"
+                  },
+                  "custody_period": {
+                    "type": "string",
+                    "description": "托管期限",
+                    "example": "2年"
+                  },
+                  "address": {
+                    "type": "string",
+                    "description": "车辆当前地址",
+                    "example": "西安市未央区xx小区地下车库B02"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseResponse"
+                },
+                "example": {
+                  "code": 1,
+                  "msg": "添加成功",
+                  "time": 1714210000,
+                  "data": null
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Contract/myContract": {
       "get": {
-        "tags": ["合同"],
+        "tags": [
+          "合同"
+        ],
         "summary": "查看我的合同",
         "description": "获取当前商家最新一条已签署的入驻合同详情，合同数据字段为 JSON 对象（已解析）。",
         "operationId": "contract.myContract",
@@ -1779,30 +3885,71 @@
               "application/json": {
                 "schema": {
                   "allOf": [
-                    { "$ref": "#/components/schemas/BaseResponse" },
+                    {
+                      "$ref": "#/components/schemas/BaseResponse"
+                    },
                     {
                       "type": "object",
                       "properties": {
                         "data": {
                           "type": "object",
                           "properties": {
-                            "id":                 { "type": "integer" },
-                            "sn":                 { "type": "string",  "description": "合同编号", "example": "QY20260424A3B2C1" },
-                            "type":               { "type": "integer", "description": "合同类型，1=商家入驻合同" },
-                            "signature_image":    { "type": "string",  "description": "签字图片 URL" },
-                            "create_time_text":   { "type": "string",  "description": "签署时间" },
+                            "id": {
+                              "type": "integer"
+                            },
+                            "sn": {
+                              "type": "string",
+                              "description": "合同编号",
+                              "example": "QY20260424A3B2C1"
+                            },
+                            "type": {
+                              "type": "integer",
+                              "description": "合同类型，1=商家入驻合同"
+                            },
+                            "signature_image": {
+                              "type": "string",
+                              "description": "签字图片 URL"
+                            },
+                            "create_time_text": {
+                              "type": "string",
+                              "description": "签署时间"
+                            },
                             "data": {
                               "type": "object",
                               "description": "合同详情数据（已解析为对象）",
                               "properties": {
-                                "contract_type_text": { "type": "string",  "example": "商家平台入驻合同" },
-                                "partyB":             { "type": "string",  "description": "乙方（商家名称）" },
-                                "mobile":             { "type": "string" },
-                                "cate_name":          { "type": "string" },
-                                "address":            { "type": "string" },
-                                "deadline_start":     { "type": "string",  "description": "合同起始日期", "example": "2026-04-24" },
-                                "deadline_end":       { "type": "string",  "description": "合同截止日期", "example": "2028-04-24" },
-                                "deadline":           { "type": "string",  "description": "合同期限（年）", "example": "2" }
+                                "contract_type_text": {
+                                  "type": "string",
+                                  "example": "商家平台入驻合同"
+                                },
+                                "partyB": {
+                                  "type": "string",
+                                  "description": "乙方（商家名称）"
+                                },
+                                "mobile": {
+                                  "type": "string"
+                                },
+                                "cate_name": {
+                                  "type": "string"
+                                },
+                                "address": {
+                                  "type": "string"
+                                },
+                                "deadline_start": {
+                                  "type": "string",
+                                  "description": "合同起始日期",
+                                  "example": "2026-04-24"
+                                },
+                                "deadline_end": {
+                                  "type": "string",
+                                  "description": "合同截止日期",
+                                  "example": "2028-04-24"
+                                },
+                                "deadline": {
+                                  "type": "string",
+                                  "description": "合同期限（年）",
+                                  "example": "2"
+                                }
                               }
                             }
                           }
@@ -1817,6 +3964,5 @@
         }
       }
     }
-
   }
 }

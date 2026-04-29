@@ -33,6 +33,21 @@ class UserCar extends Model
 
     
 
+    public function getImageAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
+    public function getVlImageAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
+    public function getInsurancePolicyImagesAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
     public function getTypeTextAttr($value, $data)
     {
         return UserCarEnum::getTypeText($data['type']);
@@ -43,11 +58,26 @@ class UserCar extends Model
         return UserCarEnum::getCarTypeText($data['car_type']);
     }
 
+    public function setVlValidityPeriodAttr($value)
+    {
+        return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
+    }
+
+    public function setInsuranceValidityPeriodAttr($value)
+    {
+        return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
+    }
+
 
 
 
     public function user()
     {
         return $this->belongsTo('User', 'user_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
+
+    public function serviceProvider()
+    {
+        return $this->belongsTo('ServiceProvider', 'service_provider_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 }

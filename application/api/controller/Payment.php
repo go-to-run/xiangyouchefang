@@ -22,7 +22,7 @@ class Payment extends Api
         $param = $this->request->only(['id', 'type', 'method', 'pay_type']);
         $validate = $this->validate($param, [
             'id' => 'require|integer',
-            'type' => 'require|in:' . implode(',', OrderEnum::getTypeText()),
+            'type' => 'require|in:1,2',
             'pay_type' => 'require|in:wxpay,alipay',
             'method' => 'require|in:web,app,miniapp',
         ], [

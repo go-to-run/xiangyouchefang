@@ -168,7 +168,7 @@ class RentCar extends Api
      */
     public function offline($id)
     {
-        $rentCar = RentCarModel::find($id);
+        $rentCar = RentCarModel::where('user_id', $this->auth->id)->find($id);
         if ($rentCar) {
             $rentCar->save(['status' => 0]);
             $this->success('下架成功');
@@ -182,7 +182,7 @@ class RentCar extends Api
      */
     public function online($id)
     {
-        $rentCar = RentCarModel::find($id);
+        $rentCar = RentCarModel::where('user_id', $this->auth->id)->find($id);
         if ($rentCar) {
             $rentCar->save(['status' => 1]);
             $this->success('上架成功');

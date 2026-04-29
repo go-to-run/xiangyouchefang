@@ -86,7 +86,7 @@ class ServiceProvider extends Backend
             if ($params['status'] == 1) {
                 $detail->status = 1;
             } else {
-                $detail->status = 2;
+                $detail->status = 3;
                 $detail->reason_rejection = $params['reject_reason'];
             }
             $detail->save();

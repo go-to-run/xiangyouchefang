@@ -1,12 +1,6 @@
 <form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
 
     <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('User_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-user_id" data-rule="required" data-source="user/user/index" data-field="nickname" class="form-control selectpage" name="row[user_id]" type="text" value="">
-        </div>
-    </div>
-    <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Image')}:</label>
         <div class="col-xs-12 col-sm-8">
             <div class="input-group">
@@ -35,7 +29,13 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-type" data-rule="required" class="form-control" name="row[type]" type="text">
+            <select id="c-type" data-rule="required" class="form-control selectpicker" name="row[type]">
+                <option value="0">经济型</option>
+                <option value="1">舒适型</option>
+                <option value="2">SUV</option>
+                <option value="3">6至9座商务车</option>
+                <option value="4">豪华型</option>
+            </select>
         </div>
     </div>
     <div class="form-group">
@@ -47,19 +47,23 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Car_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-car_type" data-rule="required" class="form-control" name="row[car_type]" type="number" value="0">
+            <select id="c-car_type" data-rule="required" class="form-control selectpicker" name="row[car_type]">
+                <option value="0">油车</option>
+                <option value="1">纯电</option>
+                <option value="2">混动</option>
+            </select>
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Vl_validity_period')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-vl_validity_period" data-rule="required" class="form-control" name="row[vl_validity_period]" type="number">
+            <input id="c-vl_validity_period" data-rule="required" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-use-current="false" name="row[vl_validity_period]" type="text">
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Insurance_validity_period')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-insurance_validity_period" data-rule="required" class="form-control" name="row[insurance_validity_period]" type="number">
+            <input id="c-insurance_validity_period" data-rule="required" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-use-current="false" name="row[insurance_validity_period]" type="text">
         </div>
     </div>
     <div class="form-group">

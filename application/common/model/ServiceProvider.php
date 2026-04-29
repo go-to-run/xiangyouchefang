@@ -30,6 +30,21 @@ class ServiceProvider extends Model
 
     public $ststusText = ['待审核', '通过待签约', '已签约', '审核拒绝'];
 
+    public function getImageAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
+    public function getBusinessLicenseImageAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
+    public function getIndustryLicenseAttr($value)
+    {
+        return empty($value) ? '' : cdnurl($value, true);
+    }
+
     public function getStatusTextAttr($value, $data)
     {
         return isset($data['status']) ? $this->ststusText[$data['status']] ?? '-' : '-';
@@ -74,6 +89,6 @@ class ServiceProvider extends Model
 
     public function cate()
     {
-        return $this->belongsTo('app\admin\model\server\Cate', 'cate_id', 'id', [], 'LEFT')->setEagerlyType(0);
+        return $this->belongsTo('app\common\model\server\Cate', 'cate_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 }

@@ -3,6 +3,8 @@
 namespace app\api\controller;
 
 use app\common\controller\Api;
+use app\common\model\RentCarOrder;
+use app\common\model\ServerOrder;
 
 /**
  * 示例接口
@@ -15,9 +17,9 @@ class Demo extends Api
     //如果接口已经设置无需登录,那也就无需鉴权了
     //
     // 无需登录的接口,*表示全部
-    protected $noNeedLogin = ['test', 'test1'];
+    protected $noNeedLogin = ['test', 'test1', 'mockPay'];
     // 无需鉴权的接口,*表示全部
-    protected $noNeedRight = ['test2'];
+    protected $noNeedRight = ['test2', 'mockPay'];
 
     /**
      * 测试方法
@@ -68,6 +70,76 @@ class Demo extends Api
     public function test3()
     {
         $this->success('返回成功', ['action' => 'test3']);
+    }
+
+    /**
+     * 模拟支付回调（仅供测试使用，生产环境请关闭）
+     *
+     * 直接将指定订单标记为已支付，无需真实付款。
+     *
+     * type 取值：
+     *   1 = 服务订单（server_order）  支付后 orderstate 变为 3（待服务）
+     *   3 = 租赁订单（rent_car_order）支付后 orderstate 保持 0（待接单，等商家接单）
+     *
+     * POST /api/demo/mockPay
+     * 参数：type（订单类型）、sn（订单编号）
+     */
+    public function mockPay()
+    {
+        $type = (int)$this->request->post('type');
+        $sn   = trim($this->request->post('sn', ''));
+
+        if (!$type || !$sn) {
+            $this->error('缺少参数：type 和 sn 必填');
+        }
+
+        $now           = time();
+        $transactionId = 'MOCK_' . $now . '_' . mt_rand(1000, 9999);
+
+        switch ($type) {
+            case 1: // 服务订单
+                $order = ServerOrder::where('sn', $sn)->find();
+                if (empty($order)) {
+                    $this->error('服务订单不存在，sn=' . $sn);
+                }
+                if ($order->pay_status != 0) {
+                    $this->error('该订单已支付，无需重复操作');
+                }
+                $order->pay_status    = 1;
+                $order->payamount     = $order->amount;
+                $order->pay_time      = $now;
+                $order->transactionid = $transactionId;
+                $order->orderstate    = 3; // 待服务（与真实支付回调行为一致）
+                $order->update_time   = $now;
+                $order->save();
+                break;
+
+            case 3: // 租赁订单
+                $order = RentCarOrder::where('sn', $sn)->find();
+                if (empty($order)) {
+                    $this->error('租赁订单不存在，sn=' . $sn);
+                }
+                if ($order->pay_status != 0) {
+                    $this->error('该订单已支付，无需重复操作');
+                }
+                $order->pay_status    = 1;
+                $order->payamount     = $order->amount;
+                $order->pay_time      = $now;
+                $order->transactionid = $transactionId;
+                // 租赁订单支付后保持 orderstate=0，等商家接单后变 3
+                $order->update_time   = $now;
+                $order->save();
+                break;
+
+            default:
+                $this->error('不支持的订单类型，type 只能是 1（服务订单）或 3（租赁订单）');
+        }
+
+        $this->success('模拟支付成功', [
+            'sn'             => $sn,
+            'transaction_id' => $transactionId,
+            'pay_time'       => date('Y-m-d H:i:s', $now),
+        ]);
     }
 
 }

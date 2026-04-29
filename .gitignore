@@ -26,3 +26,12 @@ node_modules
 # 文档
 CLAUDE.md
 .claude/
+docs/
+
+# 图片文件
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp

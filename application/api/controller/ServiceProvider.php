@@ -5,11 +5,14 @@ namespace app\api\controller;
 use app\api\validate\ServiceProvider as ServiceProviderValidate;
 use app\common\controller\Api;
 use app\common\logic\SnLogic;
+use app\common\model\Admin as AdminModel;
 use app\common\model\Contract;
 use app\common\model\RentCarOrder;
 use app\common\model\ServerCate;
 use app\common\model\ServerOrder;
 use app\common\model\ServiceProvider as ServiceProviderModel;
+use app\common\model\User;
+use fast\Random;
 use think\Db;
 
 /**
@@ -151,7 +154,8 @@ class ServiceProvider extends Api
         }
         $user_id = $this->auth->id;
         $provider = ServiceProviderModel::where('user_id', $user_id)->find();
-        if (empty($provider) || $provider['status'] !== 1) {
+
+        if (empty($provider) || $provider['status'] != 1) {
             $this->error('暂无需要签约的合同');
         }
 
@@ -185,7 +189,57 @@ class ServiceProvider extends Api
             Db::rollback();
             $this->error('合同签约失败');
         }
+
+        $this->createProviderAdminAccount($provider, $user_id);
+
         $this->success('合同签约成功');
+    }
+
+    /**
+     * 签约成功后自动为服务商创建后台管理员账号（镜像 auth/Admin::add() 中 group=6 的逻辑）
+     */
+    private function createProviderAdminAccount($provider, $userId)
+    {
+        // 幂等：已存在则跳过
+        if (AdminModel::where('user_id', $userId)->count()) {
+            return;
+        }
+
+        $user = User::find($userId);
+        if (empty($user) || empty($user['mobile'])) {
+            return;
+        }
+
+        $mobile   = $user['mobile'];
+        $salt     = Random::alnum();
+        $password = md5(md5($mobile) . $salt);
+        $now      = time();
+
+        Db::startTrans();
+        try {
+            $adminId = Db::name('admin')->insertGetId([
+                'user_id'             => $userId,
+                'service_provider_id' => $provider['id'],
+                'username'            => $mobile,
+                'nickname'            => $provider['name'],
+                'password'            => $password,
+                'salt'                => $salt,
+                'avatar'              => '/assets/img/avatar.png',
+                'mobile'              => $mobile,
+                'status'              => 'normal',
+                'createtime'          => $now,
+                'updatetime'          => $now,
+            ]);
+
+            Db::name('auth_group_access')->insert([
+                'uid'      => $adminId,
+                'group_id' => 6,
+            ]);
+
+            Db::commit();
+        } catch (\Exception $e) {
+            Db::rollback();
+        }
     }
 
     // ─────────────────────────────────────────────
@@ -249,13 +303,14 @@ class ServiceProvider extends Api
         $rentCount   = RentCarOrder::where('service_provider_id', $providerId)
             ->where('create_time', '>=', $todayStart)->where('create_time', '<', $todayEnd)->count();
 
-        // 待处理数（orderstate=0）
-        $pendingServer = ServerOrder::where('service_provider_id', $providerId)->where('orderstate', 0)->count();
-        $pendingRent   = RentCarOrder::where('service_provider_id', $providerId)->where('orderstate', 0)->count();
+        // 待处理数（已支付待接单）
+        $pendingServer = ServerOrder::where('service_provider_id', $providerId)->where('orderstate', 3)->where('pay_status', 1)->count();
+        $pendingRent   = RentCarOrder::where('service_provider_id', $providerId)->where('orderstate', 0)->where('pay_status', 1)->count();
 
         // 实时待接单：服务订单
         $serverOrders = collection(ServerOrder::where('service_provider_id', $providerId)
-            ->where('orderstate', 0)
+            ->where('orderstate', 3)
+            ->where('pay_status', 1)
             ->with(['server' => function ($q) { $q->field('id,name,image,price'); }])
             ->field('id,sn,server_id,application_time,amount,orderstate,create_time')
             ->order('id', 'desc')->limit(10)->select())->toArray();
@@ -264,8 +319,8 @@ class ServiceProvider extends Api
         // 实时待接单：租赁订单
         $rentOrders = collection(RentCarOrder::where('service_provider_id', $providerId)
             ->where('orderstate', 0)
-            ->with(['car' => function ($q) { $q->field('id,name,car_num,image,type'); }])
-            ->field('id,sn,car_id,take_time,amount,orderstate,create_time')
+            ->with(['car' => function ($q) { $q->field('id,name,car_num,image,type,car_type'); }])
+            ->field('id,sn,car_id,take_time,amount,orderstate,type,create_time')
             ->order('id', 'desc')->limit(10)->select())->toArray();
         array_walk($rentOrders, function (&$item) { $item['order_type'] = 'rent'; });
 

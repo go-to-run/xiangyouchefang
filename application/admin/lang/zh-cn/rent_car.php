@@ -6,7 +6,7 @@ return [
     'User_id'         => '用户id',
     'Type'            => '0-按月计价,1-季度,2-天,3-小时',
     'Rent'            => '租金',
-    'Deposit'         => '租金',
+    'Deposit'         => '押金',
     'Start_time'      => '开始时间',
     'End_time'        => '结束时间',
     'Delivery_method' => '0-指定地点交车,1-从车上门',
