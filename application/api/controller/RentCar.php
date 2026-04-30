@@ -19,11 +19,15 @@ class RentCar extends Api
     public function index()
     {
         $limit = $this->request->get('limit', 10);
+        $userId = $this->auth->id;
         $list = RentCarModel::with([
             'car' => function ($query) {
                 $query->field('id,name,car_num,image,type,seating_capacity,car_type,type');
             }
-        ])->field('id,car_id,status,create_time')->order('id', 'desc')->paginate($limit);
+        ])->where('user_id', $userId)
+            ->field('id,car_id,status,create_time')
+            ->order('id', 'desc')
+            ->paginate($limit);
         $this->success('获取成功', $list);
     }
 

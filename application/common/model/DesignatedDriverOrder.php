@@ -111,6 +111,6 @@ class DesignatedDriverOrder extends Model
 
     public function car()
     {
-        return $this->belongsTo(UserCar::class, 'car_id', 'id', [], 'LEFT')->setEagerlyType(0);
+        return $this->hasOne(UserCar::class, 'id', 'car_id');
     }
 }

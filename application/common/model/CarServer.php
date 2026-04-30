@@ -40,9 +40,6 @@ class CarServer extends Model
         });
     }
 
-    
-
-
 
     public function getImageAttr($value)
     {
@@ -71,7 +68,6 @@ class CarServer extends Model
     {
         return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
     }
-
 
     public function cate()
     {

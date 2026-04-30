@@ -28,7 +28,7 @@ class UserCar extends Api
      */
     public function read($id)
     {
-        $car = UserCarModel::find($id);
+        $car = UserCarModel::find($id)->hidden(['delete_time']);
         if ($car) {
             $this->success('获取成功', $car);
         } else {
@@ -41,11 +41,51 @@ class UserCar extends Api
      */
     public function update($id)
     {
-        $data = $this->request->put();
+        $data = $this->request->only([
+            'id', 'image', 'name', 'car_num', 'type', 'seating_capacity', 'car_type', 'vl_validity_period', 'insurance_validity_period',
+            'vl_image', 'insurance_policy_images', 'relationship', 'relationship_supporting_documents'
+        ]);
+        $validate = $this->validate($data, [
+            'id' => 'require|integer|>:0',
+            'image' => 'require',
+            'name' => 'require',
+            'car_num' => 'require',
+            'type' => 'require',
+            'seating_capacity' => 'require|integer',
+            'car_type' => 'require|in:0,1,2',
+            'vl_validity_period' => 'require|date',
+            'insurance_validity_period' => 'require|date',
+            'vl_image' => 'require',
+            'insurance_policy_images' => 'require',
+            'relationship' => 'require|in:0,1',
+            'relationship_supporting_documents' => 'requireIf:relationship,1'
+        ], [
+            'id' => '数据id不能为空',
+            'image.require' => '请上传车辆图片',
+            'name.require' => '请输入车辆品牌名称',
+            'car_num.require' => '请输入车牌号',
+            'type.require' => '请选择车辆类型',
+            'seating_capacity.require' => '请输入座位数',
+            'seating_capacity.integer' => '座位数必须为整数',
+            'car_type.require' => '请选择车辆类型',
+            'car_type.in' => '车辆类型错误',
+            'vl_validity_period.require' => '请选择行驶证有效期',
+            'vl_validity_period.date' => '行驶证有效期格式错误',
+            'insurance_validity_period.require' => '请选择保险单有效期',
+            'insurance_validity_period.date' => '保险单有效期格式错误',
+            'vl_image.require' => '请上传行驶证照片',
+            'insurance_policy_images.require' => '请上传保险单照片',
+            'relationship.require' => '请选择关系',
+            'relationship.in' => '关系错误',
+            'relationship_supporting_documents.requireIf' => '请上传关系证明',
+        ]);
+        if ($validate !== true) {
+            $this->error($validate);
+        }
         $car = UserCarModel::find($id);
         if ($car) {
             $car->save($data);
-            $this->success('更新成功', $car);
+            $this->success('更新成功');
         } else {
             $this->error('车辆不存在');
         }
@@ -69,8 +109,8 @@ class UserCar extends Api
             'car_type' => 'require|in:0,1,2',
             'vl_validity_period' => 'require|date',
             'insurance_validity_period' => 'require|date',
-            'vl_image' => 'require|date',
-            'insurance_policy_images' => 'require|date',
+            'vl_image' => 'require',
+            'insurance_policy_images' => 'require',
             'relationship' => 'require|in:0,1',
             'relationship_supporting_documents' => 'requireIf:relationship,1'
         ], [
@@ -92,7 +132,7 @@ class UserCar extends Api
             'relationship.in' => '关系错误',
             'relationship_supporting_documents.requireIf' => '请上传关系证明',
         ]);
-        if (!$validate) {
+        if ($validate !== true) {
             $this->error($validate);
         }
         $data['user_id'] = $this->auth->id;
@@ -108,8 +148,12 @@ class UserCar extends Api
     /**
      * 删除车辆
      */
-    public function delete($id)
+    public function delete()
     {
+        $id = $this->request->post('id');
+        if (!$id) {
+            $this->error('数据id不能为空');
+        }
         $car = UserCarModel::find($id);
         if ($car) {
             $car->delete();

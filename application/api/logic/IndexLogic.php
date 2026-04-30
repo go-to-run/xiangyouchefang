@@ -40,6 +40,28 @@ class IndexLogic extends BaseLogic
         ];
     }
 
+    /**
+     * 金刚区数据
+     *
+     * @user: YΩ
+     * @date: 2026/4/30
+     * @return bool|mixed|\PDOStatement|string|\think\Collection
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException.
+     */
+    public static function getKingKongZone()
+    {
+        if (!$kingKongZone = Cache::get(KingKongZone::$cacheKey)) {
+            $kingKongZone = KingKongZone::where('is_show', 1)->field('id,cover,url,name')->order('sort', 'acs')->select();
+            Cache::set(KingKongZone::$cacheKey, $kingKongZone);
+        }
+        foreach ($kingKongZone as $item) {
+            $item['cover'] = cdnurl($item['cover'], true);
+        }
+        return $kingKongZone;
+    }
+
     public static function banner()
     {
         if (!$banner = Cache::get('home_banner')) {
@@ -91,7 +113,10 @@ class IndexLogic extends BaseLogic
     public static function getDesignatedDriverLists()
     {
         if (!$designatedDriver = Cache::get(DesignatedDriver::$cacheKey)) {
-            $designatedDriver = DesignatedDriver::where('switch', 1)->field('id,name,image')->order('weigh', 'acs')->select();
+            $designatedDriver = DesignatedDriver::where('switch', 1)
+                ->field('id,name,image')
+                ->order('weigh', 'acs')
+                ->select();
             Cache::set(DesignatedDriver::$cacheKey, $designatedDriver);
         }
         foreach ($designatedDriver as $item) {

@@ -25,7 +25,7 @@ class DesignatedDriverOrderLogic extends BaseLogic
         $limit = $params['limit'] ?? 10;
         return DesignatedDriverOrder::with([
             'car' => function ($query) {
-                $query->field('id,name,car_num,image');
+                $query->field('id,name,car_num,image,type,car_type');
             },
         ])
             ->field('id,sn,car_id,application_time,start_add,end_add,amount,payamount,pay_status,orderstate,create_time')

@@ -27,10 +27,36 @@ class ServerOrderLogic extends BaseLogic
                 $query->field('id,name,image,desc');
             },
         ])
-            ->field('id,server_id,amount,status,pay_status')
+            ->field('id,server_id,amount,orderstate,pay_status')
             ->where('user_id', $params['user_id'])
-            ->order('id desc')
             ->paginate($limit);
+    }
+
+    /**
+     * 订单详情
+     *
+     * @user: YΩ
+     * @date: 2026/4/29
+     * @param $id
+     * @param $userId
+     * @return array|bool|\PDOStatement|string|\think\Model|null
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public static function detail($id, $userId)
+    {
+        return ServerOrder::with([
+            'server' => function ($query) {
+                $query->field('id,name,image,desc');
+            },
+            'service_provider' => function ($query) {
+                $query->field('id,name,image,image,number_services,address');
+            }
+        ])
+            ->field('id,server_id,service_provider_id,amount,orderstate,pay_status')
+            ->where('user_id', $userId)
+            ->find($id);
     }
 
     /**

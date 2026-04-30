@@ -50,12 +50,12 @@ class UserCar extends Model
 
     public function getTypeTextAttr($value, $data)
     {
-        return UserCarEnum::getTypeText($data['type']);
+        return isset($data['type']) ? UserCarEnum::getTypeText($data['type']) : '-';
     }
 
     public function getCarTypeTextAttr($value, $data)
     {
-        return UserCarEnum::getCarTypeText($data['car_type']);
+        return isset($data['car_type']) ? UserCarEnum::getCarTypeText($data['car_type']) : '-';
     }
 
     public function setVlValidityPeriodAttr($value)

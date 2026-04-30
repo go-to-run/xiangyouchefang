@@ -2,6 +2,7 @@
 
 namespace app\common\model\base;
 
+use think\Cache;
 use think\Model;
 
 
@@ -27,8 +28,21 @@ class KingKongZone extends Model
     protected $append = [
 
     ];
-    
 
+    public static $cacheKey = 'king_kong_zone_list';
+
+    public static function init()
+    {
+        self::beforeInsert(function () {
+            Cache::rm(self::$cacheKey);
+        });
+        self::beforeUpdate(function () {
+            Cache::rm(self::$cacheKey);
+        });
+        self::beforeDelete(function () {
+            Cache::rm(self::$cacheKey);
+        });
+    }
     
 
 

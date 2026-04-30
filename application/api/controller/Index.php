@@ -43,6 +43,21 @@ class Index extends Api
     }
 
     /**
+     * 获取金刚区列表
+     *
+     * @user: YΩ
+     * @date: 2026/4/30
+     * @return void
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function getKingKongZone()
+    {
+        $this->success('ok', IndexLogic::getKingKongZone());
+    }
+
+    /**
      * 获取代驾服务列表
      *
      * @user: YΩ

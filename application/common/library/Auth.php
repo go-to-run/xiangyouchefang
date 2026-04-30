@@ -2,6 +2,8 @@
 
 namespace app\common\library;
 
+use app\common\model\Driver;
+use app\common\model\ServiceProvider;
 use app\common\model\User;
 use app\common\model\UserRule;
 use fast\Random;
@@ -395,8 +397,23 @@ class Auth
         $data = $this->_user->toArray();
         $allowFields = $this->getAllowFields();
         $userinfo = array_intersect_key($data, array_flip($allowFields));
-        $userinfo = array_merge($userinfo, Token::get($this->_token));
-        return $userinfo;
+        return array_merge($userinfo, Token::get($this->_token), $this->getUserAuth($userinfo['id']));
+    }
+
+    /**
+     * 用户身份
+     *
+     * @user: YΩ
+     * @date: 2026/4/28
+     * @param $userId
+     * @return array
+     */
+    public function getUserAuth($userId)
+    {
+        return [
+            'driver' => Driver::where('user_id', $userId)->value('status'),
+            'service_provider' => ServiceProvider::where('user_id', $userId)->value('status'),
+        ];
     }
 
     /**

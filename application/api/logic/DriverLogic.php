@@ -9,6 +9,6 @@ class DriverLogic extends BaseLogic
 {
     public static function lists($limit = 10)
     {
-        return Driver::where('switch', 1)->paginate($limit);
+        return Driver::where('switch', 1)->where('online', 1)->paginate($limit);
     }
 }

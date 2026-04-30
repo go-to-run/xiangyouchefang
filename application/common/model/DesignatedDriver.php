@@ -2,6 +2,7 @@
 
 namespace app\common\model;
 
+use think\Cache;
 use think\Model;
 
 class DesignatedDriver extends Model
@@ -18,6 +19,21 @@ class DesignatedDriver extends Model
     protected $deleteTime = 'delete_time';
 
     protected $resultSetType = 'collection';
+
+    public static $cacheKey = 'designated_driver_list';
+
+    public static function init()
+    {
+         self::beforeInsert(function () {
+             Cache::rm(self::$cacheKey);
+         });
+         self::beforeUpdate(function () {
+             Cache::rm(self::$cacheKey);
+         });
+         self::beforeDelete(function () {
+             Cache::rm(self::$cacheKey);
+         });
+    }
 
     // 追加属性
     protected $append = [

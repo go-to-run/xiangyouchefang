@@ -2,6 +2,7 @@
 
 namespace app\common\model\base;
 
+use app\common\enum\Banner as BannerEnum;
 use think\Cache;
 use think\Model;
 
@@ -32,19 +33,19 @@ class Banner extends Model
     public static function init()
     {
         self::beforeInsert(function (){
-            foreach ((new \app\common\enum\Banner())->getData() as $k => $v) {
+            foreach (BannerEnum::getData() as $k => $v) {
                 Cache::rm(self::$cache_key . '_' . $k);
             }
         });
 
         self::beforeUpdate(function (){
-            foreach ((new Banner)->getTypeList() as $k => $v) {
+            foreach (BannerEnum::getData() as $k => $v) {
                 Cache::rm(self::$cache_key . '_' . $k);
             }
         });
 
         self::beforeDelete(function (){
-            foreach ((new Banner)->getTypeList() as $k => $v) {
+            foreach (BannerEnum::getData() as $k => $v) {
                 Cache::rm(self::$cache_key . '_' . $k);
             }
         });

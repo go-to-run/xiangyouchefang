@@ -37,6 +37,18 @@ class User extends Api
         $this->success('', ['welcome' => $this->auth->nickname]);
     }
 
+    /**
+     * 微信&手机号登录
+     *
+     * @user: YΩ
+     * @date: 2026/4/28
+     * @return void
+     * @throws \EasyWeChat\Kernel\Exceptions\HttpException
+     * @throws \EasyWeChat\Kernel\Exceptions\InvalidArgumentException
+     * @throws \EasyWeChat\Kernel\Exceptions\InvalidConfigException
+     * @throws \EasyWeChat\Kernel\Exceptions\RuntimeException
+     * @throws \Psr\SimpleCache\InvalidArgumentException
+     */
     public function weMobileLogin()
     {
         $code = $this->request->post('code');
@@ -44,7 +56,6 @@ class User extends Api
             $this->error('code is empty');
         }
         $mobileCode = $this->request->post('mobile_code');
-        // $fid = $this->request->post('fid');
 
         $openId = WechatLogic::wechatLogin($code);
         if ($openId === false) {
@@ -66,12 +77,6 @@ class User extends Api
                 $this->error('绑定手机号失败');
             }
             $extend['mobile'] = $mobile;
-//            if ($fid) {
-//                $count = \app\common\model\User::where('id', $fid)->count();
-//                if ($count) {
-//                    $extend['f_id'] = $fid;
-//                }
-//            }
             $ret = $this->auth->register($mobile, Random::alnum(), '', $mobile, $extend);
         }
         if ($ret) {
