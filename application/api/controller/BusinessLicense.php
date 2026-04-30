@@ -65,15 +65,18 @@ class BusinessLicense extends Api
 
         $appCode = $this->getAppCode();
 
-        // 构建请求体
-        $postFields = [];
+        // 接口只接受 image(base64)，若传的是 URL 则先下载转换
         if (!empty($imageUrl)) {
-            $postFields['image_url'] = $imageUrl;
-        } else {
-            // 去除可能携带的 data URI 前缀
-            $imageB64 = preg_replace('/^data:image\/\w+;base64,/', '', $imageB64);
-            $postFields['image'] = $imageB64;
+            $imageB64 = $this->fetchImageAsBase64($imageUrl);
+            if (!$imageB64) {
+                $this->error('图片下载失败，请检查图片地址是否可访问');
+            }
         }
+
+        // 去除可能携带的 data URI 前缀
+        $imageB64 = preg_replace('/^data:image\/\w+;base64,/', '', $imageB64);
+
+        $postFields = ['image' => $imageB64];
 
         $result = $this->callOcrApi($appCode, $postFields);
 
@@ -86,26 +89,24 @@ class BusinessLicense extends Api
             $this->error('识别接口响应异常');
         }
 
-        if (empty($decoded['status']) || $decoded['status'] != 200) {
-            $msg = $decoded['msg'] ?? '识别失败';
+        if (empty($decoded['success'])) {
+            $msg = $decoded['message'] ?? ($decoded['msg'] ?? '识别失败');
             $this->error('识别失败：' . $msg);
         }
-
-        $ocr = $decoded['result'] ?? [];
 
         $record = [
             'user_id'          => $this->auth->id ?? 0,
             'image_url'        => $imageUrl ?: '',
-            'title'            => $ocr['title']            ?? '',
-            'type'             => $ocr['type']             ?? '',
-            'business_name'    => $ocr['business_name']    ?? '',
-            'register_num'     => $ocr['register_num']     ?? '',
-            'legal_person'     => $ocr['legal_person']     ?? '',
-            'business_address' => $ocr['business_address'] ?? '',
-            'capital'          => $ocr['capital']          ?? '',
-            'set_date'         => $ocr['set_date']         ?? '',
-            'valid_period'     => $ocr['valid_period']     ?? '',
-            'business_scope'   => $ocr['business_scope']   ?? '',
+            'title'            => $decoded['title_content']  ?? '',
+            'type'             => $decoded['type']            ?? '',
+            'business_name'    => $decoded['name']            ?? '',
+            'register_num'     => $decoded['reg_num']         ?? '',
+            'legal_person'     => $decoded['person']          ?? '',
+            'business_address' => $decoded['address']         ?? '',
+            'capital'          => $decoded['capital']         ?? '',
+            'set_date'         => $decoded['establish_date']  ?? '',
+            'valid_period'     => $decoded['valid_period']    ?? '',
+            'business_scope'   => $decoded['business']        ?? '',
             'raw_result'       => $result,
         ];
 
@@ -137,42 +138,57 @@ class BusinessLicense extends Api
         $this->success('ok', $record);
     }
 
+    private function fetchImageAsBase64(string $url)
+    {
+        $ch = curl_init();
+        curl_setopt_array($ch, [
+            CURLOPT_URL            => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 15,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
+            CURLOPT_FOLLOWLOCATION => true,
+        ]);
+        $body  = curl_exec($ch);
+        $errno = curl_errno($ch);
+        curl_close($ch);
+
+        if ($errno || empty($body)) {
+            return false;
+        }
+        return base64_encode($body);
+    }
+
     private function callOcrApi(string $appCode, array $postFields)
     {
-        $url = 'https://tysbgys.market.alicloudapi.com/rest/160601/ocr/ocr_business_license.json';
-
-        $logFields = $postFields;
-        if (isset($logFields['image'])) {
-            $logFields['image'] = substr($logFields['image'], 0, 30) . '...(base64截断)';
-        }
-        FissionLog::info('OCR请求发起', ['url' => $url, 'fields' => $logFields], 'ocr');
+        $url = 'https://bizlicense.market.alicloudapi.com/rest/160601/ocr/ocr_business_license.json';
 
         $ch = curl_init();
         curl_setopt_array($ch, [
             CURLOPT_URL            => $url,
             CURLOPT_POST           => true,
-            CURLOPT_POSTFIELDS     => http_build_query($postFields),
+            CURLOPT_POSTFIELDS     => json_encode($postFields),
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT        => 15,
+            CURLOPT_CONNECTTIMEOUT => 10,
             CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
+            CURLOPT_VERBOSE        => false,
             CURLOPT_HTTPHEADER     => [
                 'Authorization: APPCODE ' . $appCode,
-                'Content-Type: application/x-www-form-urlencoded; charset=UTF-8',
+                'Content-Type: application/json; charset=UTF-8',
             ],
         ]);
 
         $response = curl_exec($ch);
         $errno    = curl_errno($ch);
-        $errstr   = curl_error($ch);
-        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);
 
-        if ($errno) {
-            FissionLog::error('OCR curl错误', ['errno' => $errno, 'error' => $errstr], 'ocr');
+        if ($errno || $response === false) {
             return false;
         }
 
-        FissionLog::info('OCR响应', ['http_code' => $httpCode, 'response' => $response], 'ocr');
         return $response;
     }
 }

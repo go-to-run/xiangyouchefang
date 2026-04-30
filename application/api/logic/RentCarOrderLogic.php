@@ -19,12 +19,6 @@ class RentCarOrderLogic extends BaseLogic
     public static function buy($params)
     {
         $rentCar = RentCar::find($params['rent_car_id']);
-        FissionLog::info('RentCarOrder buy 诊断', [
-            'rent_car_id'  => $params['rent_car_id'],
-            'car_found'    => !empty($rentCar),
-            'status'       => $rentCar ? $rentCar['status'] : null,
-            'delete_time'  => $rentCar ? $rentCar['delete_time'] : null,
-        ], 'rent_car_order');
         if (empty($rentCar)) {
             self::setError('租车信息不存在');
             return false;

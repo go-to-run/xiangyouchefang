@@ -207,7 +207,7 @@ return [
         'title' => 'API鎺ュ彛浣跨敤浜戝瓨鍌?,
         'type' => 'bool',
         'content' => [],
-        'value' => '0',
+        'value' => '1',
         'rule' => 'required',
         'msg' => '',
         'tip' => '',
