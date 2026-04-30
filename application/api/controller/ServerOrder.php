@@ -128,16 +128,6 @@ class ServerOrder extends Api
             $this->error('参数异常');
         }
 
-        $rawOrder = ServerOrderModel::where('id', $id)->find();
-        FissionLog::info('accept 诊断', [
-            'request_id'          => $id,
-            'provider_id'         => $provider['id'],
-            'order_found'         => !empty($rawOrder),
-            'orderstate'          => $rawOrder ? $rawOrder->orderstate : null,
-            'pay_status'          => $rawOrder ? $rawOrder->pay_status : null,
-            'service_provider_id' => $rawOrder ? $rawOrder->service_provider_id : null,
-        ], 'server_order');
-
         $order = ServerOrderModel::where('id', $id)
             ->where('service_provider_id', $provider['id'])
             ->where('orderstate', 0)

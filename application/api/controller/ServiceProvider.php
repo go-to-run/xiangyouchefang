@@ -307,6 +307,10 @@ class ServiceProvider extends Api
         $pendingServer = ServerOrder::where('service_provider_id', $providerId)->where('orderstate', 3)->where('pay_status', 1)->count();
         $pendingRent   = RentCarOrder::where('service_provider_id', $providerId)->where('orderstate', 0)->where('pay_status', 1)->count();
 
+        // 累计服务次数
+        $totalServiceCount = ServerOrder::where('service_provider_id', $providerId)->count()
+            + RentCarOrder::where('service_provider_id', $providerId)->count();
+
         // 实时待接单：服务订单
         $serverOrders = collection(ServerOrder::where('service_provider_id', $providerId)
             ->where('orderstate', 3)
@@ -332,6 +336,7 @@ class ServiceProvider extends Api
                 'business_hours'      => $provider['business_hours'],
                 'address'             => $provider['address'],
                 'accept_order_switch' => $provider['accept_order_switch'] ?? 1,
+                'total_service_count' => $totalServiceCount,
             ],
             'stats'         => [
                 'today_income'  => round($serverIncome + $rentIncome, 2),
