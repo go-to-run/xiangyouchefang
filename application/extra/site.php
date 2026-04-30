@@ -41,4 +41,5 @@ return array (
   'mail_smtp_pass' => '',
   'mail_verify_type' => '2',
   'mail_from' => '',
+  'ocr_appcode' => 'f988b5391df2408199b7f8e5950a089c',
 );
